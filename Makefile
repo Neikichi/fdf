@@ -1,4 +1,4 @@
-NAME = afdf
+NAME = fdf
 
 SRC_DIR = src
 INC_DIR = include
@@ -7,7 +7,7 @@ LIBFT_DIR = libft
 ## MLX
 MLX_DIR = minilibx-linux
 LIB_MLX = $(MLX_DIR)/libmlx_Linux.a
-1X_FLAGS		=	-lXext -lX11 -lm -lz
+1X_FLAGS = -lXext -lX11 -lm -lz
 
 SRC = $(wildcard $(SRC_DIR)/*.c)
 
@@ -25,7 +25,7 @@ all: $(NAME)
 
 $(NAME): $(OBJ) $(LIBFT)
 	@echo "Creating $(NAME)..."
-	@$(CC) $(CFLAGS) $(IFLAGS) $(1X_FLAGS) $(OBJ) $(LIBFT) $(LIB_MLX) -o $(NAME) 
+	@$(CC) $(CFLAGS) $(IFLAGS) $(OBJ) $(LIBFT) $(LIB_MLX) $(1X_FLAGS) -o $(NAME) 
 	@echo "Created $(NAME)"
 
 $(LIBFT):
