@@ -1,3 +1,6 @@
 -Iinclude
 -Ilibft/include
 -Iminilibx-linux
+-Wall
+-Werror
+-Wextra
