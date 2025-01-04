@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/03 13:40:26 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/04 22:42:39 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,25 @@
 #include "mlx.h"
 # define WIDTH 1280
 # define HEIGHT 720
+
+// colors
+# define RED	0x00FF0000
+# define DRED	0x00660000
+# define GREEN	0x0000FF00
+# define BLUE	0x000000FF
+# define DBLUE	0x00000066
+# define PURPLE	0x00B491C8
+# define WHITE	0x00FFFFFF
+# define DGREEN	0x00006600
+# define BLACK	0x00000000
+# define GREY	0x00888888
+# define DGREY	0x00333333
+# define GROUND_COLOUR	RED
+# define HIGH_COLOUR	PURPLE
+# define LOW_COLOUR		DBLUE
+# define ISO	0.8167
+# define MARGIN	100
+
 
 
 typedef struct s_vars
@@ -30,31 +49,26 @@ typedef struct s_img
 	void	*img;
 	char	*addr;
 	int		bpp;
-	int		llen;
+	int		line_len;
 	int		endian;
 	int		cur_color;
 }	t_img;
 
-typedef struct s_env {
-    void    *mlx;     // MiniLibX instance
-    void    *win;     // Window pointer
-    t_img   img;      // Image buffer
-    int     **map;    // 2D array for map heights
-    int     rows;     // Number of rows in the map
-    int     cols;     // Number of columns in the map
-    int     zoom;     // Zoom level for rendering
-    float   angle_x;  // Rotation angle for x-axis
-    float   angle_y;  // Rotation angle for y-axis
-    float   angle_z;  // Rotation angle for z-axis
-    int     offset_x; // Horizontal offset (panning)
-    int     offset_y; // Vertical offset (panning)
-    int     base_color; // Base color for rendering
-} t_env;
+typedef struct s_draw
+{
+	int	x;
+	int	y;
+	int	x1;
+	int	y1;
+	int	**arr;
+	int	zoom;
+}	t_draw;
 
 typedef struct s_data
 {
 	t_vars	vars;
 	t_img	img;
+	t_draw	draw;
 }	t_data;
 
 // typedef enum {
