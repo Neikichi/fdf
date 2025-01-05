@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 22:27:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/05 06:39:56 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/06 04:30:54 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,22 @@ void	init_data(t_data *data)
 	data->draw.scale = 20;
 	data->draw.z_scale = 1;
 	data->draw.isometric = 0;
-	data->draw.angle = 0.523599 * 2; // 0.523599
+	data->draw.angle = 0.523599; // 0.523599
 	data->draw.shift_x = WIDTH / 3;
 	data->draw.shift_y = HEIGHT / 3;
+}
+
+void	init_point(t_data *data)
+{
+	int y;
+
+	y = 0;
+	while (y < data->map.y)
+	{
+
+		ft_memset(data->point[y], 0, sizeof(t_point) * data->map.x);
+		y++;
+	}
 }
 
 int	get_x(t_data *data, char *line)
@@ -88,9 +101,20 @@ int	load_x(t_data *data, char *line, int y)
 		data->point[y][i].z = ft_atoi(temp[i]);
 		data->point[y][i].y = y;
 		data->point[y][i].x = i;
+		data->point[y][i].oz = ft_atoi(temp[i]);
+		data->point[y][i].oy = y;
+		data->point[y][i].ox = i;
+		// ft_printf("Point[%d][%d]: x=%d, y=%d, z=%d, is_last=%d\n",
+		// 	   y, i, data->point[y][i].x, data->point[y][i].y,
+		// 	   data->point[y][i].z, data->point[y][i].is_last);
 		i++;
 	}
 	data->point[y][--i].is_last = 1;
+
+	// ft_printf("Point[%d][%d]: x=%d, y=%d, z=%d, is_last=%d\n",
+	// 	   y, i, data->point[y][i].x, data->point[y][i].y,
+	// 	   data->point[y][i].z, data->point[y][i].is_last);
+	// free temp
 	return (1);
 }
 
@@ -139,7 +163,8 @@ int	load_map(t_data *data)
 		}
 		i++;
 	}
-	data->point[i] = NULL;
+	// data->point[i] = NULL;
+	init_point(data);
 	return (1);
 }
 
@@ -158,24 +183,31 @@ void	init_mlx(t_data *data)
 {
 	data->vars.mlx = mlx_init();
 	data->vars.win = mlx_new_window(data->vars.mlx, WIDTH, HEIGHT, "Hello FDF");
+	data->img.img = mlx_new_image(data->vars.mlx, WIDTH, HEIGHT);
+	// if fail
+	data->img.addr = mlx_get_data_addr(data->img.img, &data->img.bpp, &data->img.line_len, &data->img.endian);
+	// if fail
 }
 
-int main(int ac, char **av)
+int main(void)
+// int main(int ac, char **av)
 {
 	t_data data;
-	// char *av[] = {
-	// 	av[0] = "fdf",
-	// 	av[1] = "maps/test_maps/42.fdf"
-	// };
-	if (ac != 2)
-	{
-		ft_printf("Error! Usage: \"./fdf <path>/42.fdf\"\n");
-		return (1);
-	}
+	char *av[] = {
+		av[0] = "fdf",
+		av[1] = "maps/test_maps/42.fdf"
+	};
+	// if (ac != 2)
+	// {
+	// 	ft_printf("Error! Usage: \"./fdf <path>/42.fdf\"\n");
+	// 	return (1);
+	// }
 	init_data(&data);
 	map_check(&data, av[1]);
 	init_mlx(&data);
 	load_line(&data);
+	mlx_put_image_to_window(data.vars.mlx, data.vars.win, data.img.img, 0, 0);
+	print_legend(&data);
 	mlx_key_hook(data.vars.win, input_key, &data);
 	mlx_loop(data.vars.mlx);
 

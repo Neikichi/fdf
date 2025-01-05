@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/05 06:08:08 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/06 02:25:07 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@
 # define GROUND_COLOUR	RED
 # define HIGH_COLOUR	PURPLE
 # define LOW_COLOUR		DBLUE
-# define ISO	0.8167 # define MARGIN	100
+# define ISO	0.8167
+# define MARGIN	100
 
 
 
@@ -79,10 +80,13 @@ typedef struct s_map
 
 typedef struct s_point
 {
-	float	x;
-	float	y;
-	float	z;
-	int		is_last;
+	int	x;
+	int	y;
+	int	z;
+	int	ox;
+	int	oy;
+	int	oz;
+	int	is_last;
 }	t_point;
 
 typedef struct s_data
