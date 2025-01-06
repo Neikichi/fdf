@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 22:27:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/06 04:30:54 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/06 16:24:34 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 #include "mlx.h"
 #include <fcntl.h>
 #include <unistd.h>
+#include <math.h>
 
 void	init_data(t_data *data)
 {
@@ -28,6 +29,10 @@ void	init_data(t_data *data)
 	data->draw.angle = 0.523599; // 0.523599
 	data->draw.shift_x = WIDTH / 3;
 	data->draw.shift_y = HEIGHT / 3;
+	data->draw.zoom = 1.0;
+	data->draw.rot_x = M_PI / 6;
+	data->draw.rot_y = M_PI / 4;
+	data->draw.rot_z = 0.0;
 }
 
 void	init_point(t_data *data)
@@ -208,7 +213,9 @@ int main(void)
 	load_line(&data);
 	mlx_put_image_to_window(data.vars.mlx, data.vars.win, data.img.img, 0, 0);
 	print_legend(&data);
-	mlx_key_hook(data.vars.win, input_key, &data);
+	// mlx_key_hook(data.vars.win, input_key, &data);
+	mlx_hook(data.vars.win, KeyPress, KeyPressMask, key_press, &data);
+	mlx_hook(data.vars.win, KeyRelease, KeyReleaseMask, key_release, &data);
 	mlx_loop(data.vars.mlx);
 
 

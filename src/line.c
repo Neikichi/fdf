@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:41:12 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/06 04:30:37 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/06 22:00:09 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	zoom(t_data *data, t_point *a, t_point *b)
 
 void	set_param(t_data *data, t_point *a, t_point *b)
 {
-	zoom(data, a, b);
+	// zoom(data, a, b);
 	if (data->draw.isometric)
 	{
 		isometric(a, data->draw.angle);
@@ -87,28 +87,47 @@ void	set_param(t_data *data, t_point *a, t_point *b)
 // 	}
 // }
 
-void apply_scaling(t_data *data)
+void	reset_line(t_data *data)
 {
-    int y = 0;
-    int x;
+	int y;
+	int x;
 
-    while (y < data->map.y)
-    {
-        x = 0;
-        while (1)
+	y = 0;
+	while (y < data->map.y)
+	{
+		x = 0;
+		while (1)
 		{
-            data->point[y][x].x *= data->draw.scale;
-            data->point[y][x].y *= data->draw.scale;
-            data->point[y][x].z *= data->draw.scale;
+			data->point[y][x].x = data->point[y][x].ox;
+			data->point[y][x].y = data->point[y][x].oy;
+			data->point[y][x].z = data->point[y][x].oz;
 			if (data->point[y][x].is_last)
 				break ;
-            x++;
-        }
-        y++;
-    }
+			x++;
+		}
+		y++;
+	}
+	data->draw.scale = 20;
+	data->draw.z_scale = 1;
+	data->draw.isometric = 0;
+	data->draw.angle = 0.523599;
+	data->draw.shift_x = WIDTH / 3;
+	data->draw.shift_y = HEIGHT / 3;
+	data->draw.zoom = 1.0;
+	data->draw.rot_x = M_PI / 6;
+	data->draw.rot_y = M_PI / 4;
+	data->draw.rot_z = 0.0;
 }
 
-void apply_transformations(t_data *data)
+int calculate_color(int z, int z_max)
+{
+    double ratio = (double)z / (double)z_max;
+    int red = (int)(255 * ratio);
+    int blue = (int)(255 * (1 - ratio));
+    return (red << 16 | blue);
+}
+
+void apply_rotation(t_data *data)
 {
     int y = 0;
     int x;
@@ -118,8 +137,73 @@ void apply_transformations(t_data *data)
         x = 0;
         while (1)
         {
-            data->point[y][x].x = (data->point[y][x].ox * data->draw.scale) + data->draw.shift_x;
-            data->point[y][x].y = (data->point[y][x].oy * data->draw.scale) + data->draw.shift_y;
+            // Temporary variables for original coordinates
+            double tmp_x = data->point[y][x].x;
+            double tmp_y = data->point[y][x].y;
+            double tmp_z = data->point[y][x].z;
+
+            // Rotate around X-axis
+            double rotated_y = tmp_y * cos(data->draw.rot_x) - tmp_z * sin(data->draw.rot_x);
+            double rotated_z = tmp_y * sin(data->draw.rot_x) + tmp_z * cos(data->draw.rot_x);
+
+            // Rotate around Y-axis
+            double rotated_x = tmp_x * cos(data->draw.rot_y) + rotated_z * sin(data->draw.rot_y);
+            rotated_z = -tmp_x * sin(data->draw.rot_y) + rotated_z * cos(data->draw.rot_y);
+
+            // Rotate around Z-axis
+            tmp_x = rotated_x * cos(data->draw.rot_z) - rotated_y * sin(data->draw.rot_z);
+            tmp_y = rotated_x * sin(data->draw.rot_z) + rotated_y * cos(data->draw.rot_z);
+
+            // Update the point with the final rotated coordinates
+            data->point[y][x].x = tmp_x;
+            data->point[y][x].y = tmp_y;
+            data->point[y][x].z = rotated_z;
+
+            if (data->point[y][x].is_last)
+                break;
+            x++;
+        }
+        y++;
+    }
+}
+
+void apply_isometric(t_data *data)
+{
+    int y = 0;
+    int x;
+    double angle = M_PI / 6;  // 30 degrees for isometric projection
+
+    while (y < data->map.y)
+    {
+        x = 0;
+        while (1)
+        {
+            // Apply isometric projection to compute screen coordinates
+            data->point[y][x].ix = (data->point[y][x].x - data->point[y][x].y) * cos(angle) + data->draw.shift_x;
+            data->point[y][x].iy = (data->point[y][x].x + data->point[y][x].y) * sin(angle) - data->point[y][x].z;
+			// data->point[y][x].ix += data->draw.shift_x;
+			data->point[y][x].iy -= HEIGHT / 5;
+
+            if (data->point[y][x].is_last)
+                break;
+            x++;
+        }
+        y++;
+    }
+}
+
+void apply_shift(t_data *data)
+{
+    int y = 0;
+    int x;
+
+    while (y < data->map.y)
+    {
+        x = 0;
+        while (1)
+        {
+			data->point[y][x].x = (int)(data->point[y][x].ox * data->draw.scale * data->draw.zoom) + data->draw.shift_x;
+            data->point[y][x].y = (int)(data->point[y][x].oy * data->draw.scale * data->draw.zoom) + data->draw.shift_y;
 			if (data->point[y][x].is_last)
 				break ;
             x++;
@@ -141,31 +225,37 @@ void my_pixel_put(t_data *data, int x, int y, int color)
 
 void	draw_line(t_data *data, t_point a, t_point b)
 {
-	int dx = ft_abs(b.x - a.x);
-	int dy = ft_abs(b.y - a.y);
-	int sx = (a.x < b.x) ? 1 : -1;
-	int sy = (a.y < b.y) ? 1 : -1;
+	int dx = ft_abs(b.ix - a.ix);
+	int dy = ft_abs(b.iy - a.iy);
+	int sx = (a.ix < b.ix) ? 1 : -1;
+	int sy = (a.iy < b.iy) ? 1 : -1;
 	int err = dx - dy;
 	int e2;
 
-	int color = (b.z || a.z) ? RED : BLUE;
-	color = (b.z != a.z) ? DRED : color;
+	int color = calculate_color(a.z, 10);
+	// int color;
+	// if (a.z != b.z)
+	// 	color = DRED; // Different z values
+	// else if (a.z || b.z)
+	// 	color = RED;  // a.iy non-zero z value
+	// else
+	// 	color = BLUE; // Zero z value for both
 
 	while (1)
 	{
-		my_pixel_put(data, a.x, a.y, color);
-		if (a.x == b.x && a.y == b.y)
+		my_pixel_put(data, a.ix, a.iy, color);
+		if (a.ix == b.ix && a.iy == b.iy)
 			break;
 		e2 = err * 2;
 		if (e2 > -dy)
 		{
 			err -= dy;
-			a.x += sx;
+			a.ix += sx;
 		}
 		if (e2 < dx)
 		{
 			err += dx;
-			a.y += sy;
+			a.iy += sy;
 		}
 	}
 }
@@ -176,15 +266,17 @@ void	load_line(t_data *data)
 	int	x;
 
 	// print_legend(data);
-	apply_scaling(data);
-	apply_transformations(data);
+	// apply_scale(data);
+	apply_rotation(data);
+	apply_shift(data);
+	apply_isometric(data);
 	y = 0;
 	while (y < data->map.y)
 	{
 		x = 0;
 		while (1)
 		{
-			if (y + 1 < data->map.y)
+			// if (y + 1 < data->map.y)
 				draw_line(data, data->point[y][x], data->point[y + 1][x]);
 			if (!data->point[y][x].is_last)
 				draw_line(data, data->point[y][x], data->point[y][x + 1]);

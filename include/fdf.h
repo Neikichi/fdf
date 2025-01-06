@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/06 02:25:07 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/06 20:23:00 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,13 @@ typedef struct s_img
 	int		cur_color;
 }	t_img;
 
+typedef struct s_key
+{
+	int	alt;
+	int	ctrl;
+	int	shift;
+}	t_key;
+
 typedef struct s_draw
 {
 	int	x;
@@ -63,13 +70,16 @@ typedef struct s_draw
 	int	y1;
 	int	z;
 	int	z1;
-	int	zoom;
+	double	zoom;
 	int	scale;
 	int	z_scale;
 	int	shift_x;
 	int	shift_y;
 	int	isometric;
 	double	angle;
+	double	rot_x;
+	double	rot_y;
+	double	rot_z;
 }	t_draw;
 
 typedef struct s_map
@@ -86,6 +96,8 @@ typedef struct s_point
 	int	ox;
 	int	oy;
 	int	oz;
+	int	ix;
+	int	iy;
 	int	is_last;
 }	t_point;
 
@@ -96,12 +108,17 @@ typedef struct s_data
 	t_draw	draw;
 	t_map	map;
 	t_point	**point;
+	t_key	key;
 }	t_data;
 
+void	init_data(t_data *data);
 void	load_line(t_data *data);
+void	reset_line(t_data *data);
 
 // key
 int		input_key(int key, t_data *data);
+int		key_press(int key, t_data *data);
+int		key_release(int key, t_data *data);
 void	print_legend(t_data *data);
 
 // utils
