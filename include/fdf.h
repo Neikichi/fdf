@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/06 20:23:00 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/07 15:17:35 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,10 @@
 # define ISO	0.8167
 # define MARGIN	100
 
+# define MIN(a, b) ( ((a) < (b)) * (a) + ((a) >= (b)) * (b) )
+# define MAX(a, b) ( ((a) > (b)) * (a) + ((a) <= (b)) * (b) )
+# define ABS(x) (((x) < 0) * -(x) + ((x) >= 0) * (x))
+
 
 
 typedef struct s_vars
@@ -64,22 +68,37 @@ typedef struct s_key
 
 typedef struct s_draw
 {
-	int	x;
-	int	y;
-	int	x1;
-	int	y1;
-	int	z;
-	int	z1;
+	int		min_x;
+	int		max_x;
+	int		min_y;
+	int		max_y;
+	int		min_z;
+	int		max_z;
 	double	zoom;
-	int	scale;
-	int	z_scale;
-	int	shift_x;
-	int	shift_y;
-	int	isometric;
+	int		scale;
+	int		z_scale;
+	int		shift_x;
+	int		shift_y;
+	int		isometric;
 	double	angle;
 	double	rot_x;
 	double	rot_y;
 	double	rot_z;
+	double	rot_tx;
+	double	rot_ty;
+	double	rot_tz;
+	double	rot_cx;
+	double	rot_cy;
+	double	rot_cz;
+	double	rot_rx;
+	double	rot_ry;
+	double	rot_rz;
+	int		color;
+	int		dist_x;
+	int		dist_y;
+	int		move_x;
+	int		move_y;
+	int		d_err;
 }	t_draw;
 
 typedef struct s_map

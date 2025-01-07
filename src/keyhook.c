@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:09:14 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/07 07:53:12 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/07 15:42:47 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,6 +111,16 @@ int	input_key(int key, t_data *data)
 			data->draw.rot_z -= M_PI / 180.0 * 2.0;
 			// data->draw.rot_z = twopi(data->draw.rot_z);
 		}
+		if (key == XK_Up && data->key.shift)
+		{
+			data->draw.angle += M_PI / 180.0 * 2.0;
+			// data->draw.rot_z = twopi(data->draw.rot_z);
+		}
+		if (key == XK_Down && data->key.shift)
+		{
+			data->draw.angle -= M_PI / 180.0 * 2.0;
+			// data->draw.rot_z = twopi(data->draw.rot_z);
+		}
 	}
 	else
 	{
@@ -135,9 +145,10 @@ int	input_key(int key, t_data *data)
 			reset_line(data);
 		}
 	}
-	mlx_clear_window(data->vars.mlx, data->vars.win);
-	mlx_destroy_image(data->vars.mlx, data->img.img);
-	data->img.img = mlx_new_image(data->vars.mlx, WIDTH, HEIGHT);
+	// mlx_clear_window(data->vars.mlx, data->vars.win);
+	// mlx_destroy_image(data->vars.mlx, data->img.img);
+	// data->img.img = mlx_new_image(data->vars.mlx, WIDTH, HEIGHT);
+	ft_bzero(data->img.addr, WIDTH * HEIGHT * (data->img.bpp / 8));
 	load_line(data);
 	mlx_put_image_to_window(data->vars.mlx, data->vars.win, data->img.img, 0, 0);
 
