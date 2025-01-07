@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:41:12 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/06 22:00:09 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/07 08:17:53 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "fdf.h"
 #include "mlx.h"
 #include <math.h>
+#include <stdio.h>
 
 float	ft_max(float a, float b)
 {
@@ -114,8 +115,8 @@ void	reset_line(t_data *data)
 	data->draw.shift_x = WIDTH / 3;
 	data->draw.shift_y = HEIGHT / 3;
 	data->draw.zoom = 1.0;
-	data->draw.rot_x = M_PI / 6;
-	data->draw.rot_y = M_PI / 4;
+	data->draw.rot_x = 0.0;
+	data->draw.rot_y = 0.0;
 	data->draw.rot_z = 0.0;
 }
 
@@ -129,18 +130,32 @@ int calculate_color(int z, int z_max)
 
 void apply_rotation(t_data *data)
 {
-    int y = 0;
-    int x;
+    int y, x;
 
-    while (y < data->map.y)
-    {
-        x = 0;
-        while (1)
-        {
+    // Calculate the center of the map for proper rotation
+    double center_x = (data->map.x * data->draw.scale * data->draw.zoom) / 2.0;
+    double center_y = (data->map.x * data->draw.scale * data->draw.zoom) / 2.0;
+    double center_z = (10 + 0) / 2.0; // Assuming flat map initially (can be updated for 3D maps)
+
+	// Calculate the center of the grid's middle section (section 5)
+    // double grid_center_x = WIDTH / 3.0 * 1.5;
+    // double grid_center_y = HEIGHT / 3.0 * 1.5;
+	
+	y = 0;
+	while (y < data->map.y)
+	{
+		x = 0;
+		while (1)
+		{
             // Temporary variables for original coordinates
             double tmp_x = data->point[y][x].x;
             double tmp_y = data->point[y][x].y;
             double tmp_z = data->point[y][x].z;
+
+            // Translate the point to the origin
+            tmp_x -= center_x;
+            tmp_y -= center_y;
+            tmp_z -= center_z;
 
             // Rotate around X-axis
             double rotated_y = tmp_y * cos(data->draw.rot_x) - tmp_z * sin(data->draw.rot_x);
@@ -154,16 +169,22 @@ void apply_rotation(t_data *data)
             tmp_x = rotated_x * cos(data->draw.rot_z) - rotated_y * sin(data->draw.rot_z);
             tmp_y = rotated_x * sin(data->draw.rot_z) + rotated_y * cos(data->draw.rot_z);
 
-            // Update the point with the final rotated coordinates
-            data->point[y][x].x = tmp_x;
-            data->point[y][x].y = tmp_y;
-            data->point[y][x].z = rotated_z;
+            // Translate the point back to its original position
+			tmp_x += (center_x) + data->draw.shift_x;
+			tmp_y += (center_y) + data->draw.shift_y;
+            tmp_z += center_z;
 
-            if (data->point[y][x].is_last)
-                break;
-            x++;
+            // Update the point with the final rotated coordinates
+            data->point[y][x].x = (int)round(tmp_x);
+            data->point[y][x].y = (int)round(tmp_y);
+            data->point[y][x].z = (int)round(tmp_z);
+			printf("Point[%d][%d]: x=%d, y=%d, z=%d\n", y, x, data->point[y][x].x, data->point[y][x].y, data->point[y][x].z);
+
+			if (data->point[y][x].is_last)
+				break ;
+			x++;
         }
-        y++;
+		y++;
     }
 }
 
@@ -232,14 +253,14 @@ void	draw_line(t_data *data, t_point a, t_point b)
 	int err = dx - dy;
 	int e2;
 
-	int color = calculate_color(a.z, 10);
-	// int color;
-	// if (a.z != b.z)
-	// 	color = DRED; // Different z values
-	// else if (a.z || b.z)
-	// 	color = RED;  // a.iy non-zero z value
-	// else
-	// 	color = BLUE; // Zero z value for both
+	// int color = calculate_color(a.z, 10);
+	int color;
+	if (a.z != b.z)
+		color = DRED; // Different z values
+	else if (a.z || b.z)
+		color = RED;  // a.iy non-zero z value
+	else
+		color = BLUE; // Zero z value for both
 
 	while (1)
 	{
@@ -267,8 +288,8 @@ void	load_line(t_data *data)
 
 	// print_legend(data);
 	// apply_scale(data);
-	apply_rotation(data);
 	apply_shift(data);
+	apply_rotation(data);
 	apply_isometric(data);
 	y = 0;
 	while (y < data->map.y)
@@ -276,7 +297,7 @@ void	load_line(t_data *data)
 		x = 0;
 		while (1)
 		{
-			// if (y + 1 < data->map.y)
+			if (y + 1 < data->map.y)
 				draw_line(data, data->point[y][x], data->point[y + 1][x]);
 			if (!data->point[y][x].is_last)
 				draw_line(data, data->point[y][x], data->point[y][x + 1]);

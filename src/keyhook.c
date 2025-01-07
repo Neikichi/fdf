@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:09:14 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/06 21:58:38 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/07 07:53:12 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,23 +69,25 @@ int	input_key(int key, t_data *data)
 	{
 		if (key == XK_Up && data->key.ctrl)
 		{
-			data->draw.rot_x += M_PI / 180.0 * 5;
-			data->draw.rot_x = twopi(data->draw.rot_x);
+			data->draw.rot_x += M_PI / 180.0 * 2.0;
+			// data->draw.rot_x = twopi(data->draw.rot_x);
 		}
 		if (key == XK_Down && data->key.ctrl)
 		{
-			data->draw.rot_x -= M_PI / 180.0 * 5;
-			data->draw.rot_x = twopi(data->draw.rot_x);
+			data->draw.rot_x -= M_PI / 180.0 * 2.0;
+			// data->draw.rot_x = twopi(data->draw.rot_x);
 		}
 		if (key == XK_Left && data->key.ctrl)
 		{
-			data->draw.rot_y += M_PI / 180.0 * 5;
-			data->draw.rot_y = twopi(data->draw.rot_y);
+			data->draw.rot_y += M_PI / 180.0 * 2.0;
+			// data->draw.rot_y = twopi(data->draw.rot_y);
+			// printf("rot_y updated: %f\n", data->draw.rot_x);
 		}
 		if (key == XK_Right && data->key.ctrl)
 		{
-			data->draw.rot_y -= M_PI / 180.0 * 5;
-			data->draw.rot_y = twopi(data->draw.rot_y);
+			data->draw.rot_y -= M_PI / 180.0 * 2.0;
+			// data->draw.rot_y = twopi(data->draw.rot_y);
+			// printf("rot_y updated: %f\n", data->draw.rot_x);
 		}
 		if ((key == XK_plus || key == XK_equal) && data->key.ctrl)
 		{
@@ -101,13 +103,13 @@ int	input_key(int key, t_data *data)
 	{
 		if (key == XK_Left && data->key.shift)
 		{
-			data->draw.rot_z += M_PI / 180.0 * 5;
-			data->draw.rot_z = twopi(data->draw.rot_z);
+			data->draw.rot_z += M_PI / 180.0 * 2.0;
+			// data->draw.rot_z = twopi(data->draw.rot_z);
 		}
 		if (key == XK_Right && data->key.shift)
 		{
-			data->draw.rot_z -= M_PI / 180.0 * 5;
-			data->draw.rot_z = twopi(data->draw.rot_z);
+			data->draw.rot_z -= M_PI / 180.0 * 2.0;
+			// data->draw.rot_z = twopi(data->draw.rot_z);
 		}
 	}
 	else

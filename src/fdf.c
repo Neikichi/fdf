@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 22:27:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/06 16:24:34 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/07 07:47:02 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,9 @@ void	init_data(t_data *data)
 	data->draw.shift_x = WIDTH / 3;
 	data->draw.shift_y = HEIGHT / 3;
 	data->draw.zoom = 1.0;
-	data->draw.rot_x = M_PI / 6;
-	data->draw.rot_y = M_PI / 4;
-	data->draw.rot_z = 0.0;
+	// data->draw.rot_x = M_PI / 4;
+	// data->draw.rot_y = M_PI / 2;
+	// data->draw.rot_z = 0.0;
 }
 
 void	init_point(t_data *data)
