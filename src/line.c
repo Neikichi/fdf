@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:41:12 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/07 15:16:13 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/08 23:23:23 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	reset_line(t_data *data)
 	}
 	data->draw.scale = 20;
 	data->draw.z_scale = 1;
-	data->draw.isometric = 0;
+	data->draw.isometric = 1;
 	data->draw.angle = 0.523599;
 	data->draw.shift_x = WIDTH / 3;
 	data->draw.shift_y = HEIGHT / 3;
@@ -88,8 +88,8 @@ void apply_rotation(t_data *data)
     int	y;
 	int	x;
 
-    data->draw.rot_cx = (data->map.x * data->draw.scale * data->draw.zoom) / 2.0;
-    data->draw.rot_cy = (data->map.x * data->draw.scale * data->draw.zoom) / 2.0;
+	data->draw.rot_cx = (data->map.x * data->draw.scale * data->draw.zoom) / 2.0;
+    data->draw.rot_cy = (data->map.y * data->draw.scale * data->draw.zoom) / 2.0;
     data->draw.rot_cz = (data->draw.max_z + data->draw.min_z) / 2.0;
 
 	y = 0;
@@ -101,6 +101,11 @@ void apply_rotation(t_data *data)
 			rotate_xyz(data, y, x);
 			// printf("Point[%d][%d]: x=%d, y=%d, z=%d\n", y, x, \
 			//  data->point[y][x].x, data->point[y][x].y, data->point[y][x].z);
+			data->point[y][x].ix = data->point[y][x].x;
+			data->point[y][x].iy = data->point[y][x].y;
+			data->point[y][x].iz = data->point[y][x].z;
+			// ft_printf("ix: [%d] iy: [%d] iz: [%d]\n", data->point[y][x].ix, data->point[y][x].iy, data->point[y][x].iz);
+			// ft_printf("x: [%d] y: [%d] z: [%d]\n", data->point[y][x].x, data->point[y][x].y, data->point[y][x].z);
 			if (data->point[y][x].is_last)
 				break ;
 			x++;
@@ -119,11 +124,13 @@ void apply_isometric(t_data *data)
         x = 0;
         while (1)
         {
-            data->point[y][x].ix = (data->point[y][x].x - data->point[y][x].y) * \
+			data->point[y][x].ix = (data->point[y][x].x - data->point[y][x].y) * \
 				cos(data->draw.angle) + data->draw.shift_x;
 			data->point[y][x].iy = (data->point[y][x].x + data->point[y][x].y) * \
-				sin(data->draw.angle) - data->point[y][x].z;
-			data->point[y][x].iy -= HEIGHT / 5;
+				sin(data->draw.angle) - (data->point[y][x].z * cos(data->draw.rot_x) * cos(data->draw.rot_y));
+			// data->point[y][x].iy -= HEIGHT / 5;
+			ft_printf("ix: [%d] iy: [%d] iz: [%d]\n", data->point[y][x].ix, data->point[y][x].iy, data->point[y][x].iz);
+			ft_printf("x: [%d] y: [%d] z: [%d]\n", data->point[y][x].x, data->point[y][x].y, data->point[y][x].z);
             if (data->point[y][x].is_last)
                 break;
             x++;
@@ -146,6 +153,8 @@ void apply_shift(t_data *data)
 				data->draw.zoom) + data->draw.shift_x;
             data->point[y][x].y = (int)(data->point[y][x].oy * data->draw.scale * \
 				data->draw.zoom) + data->draw.shift_y;
+            data->point[y][x].z = (int)(data->point[y][x].oz * data->draw.scale * \
+				data->draw.zoom);
 			if (data->point[y][x].is_last)
 				break ;
             x++;
@@ -226,7 +235,8 @@ void	load_line(t_data *data)
 	// apply_scale(data);
 	apply_shift(data);
 	apply_rotation(data);
-	apply_isometric(data);
+	if (data->draw.isometric)
+		apply_isometric(data);
 	y = 0;
 	while (y < data->map.y)
 	{

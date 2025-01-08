@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/07 15:17:35 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/08 16:31:43 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,8 +96,10 @@ typedef struct s_draw
 	int		color;
 	int		dist_x;
 	int		dist_y;
+	int		dist_z;
 	int		move_x;
 	int		move_y;
+	int		move_z;
 	int		d_err;
 }	t_draw;
 
@@ -117,6 +119,7 @@ typedef struct s_point
 	int	oz;
 	int	ix;
 	int	iy;
+	int	iz;
 	int	is_last;
 }	t_point;
 

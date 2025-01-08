@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:09:14 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/07 15:42:47 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/08 16:11:57 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -143,6 +143,13 @@ int	input_key(int key, t_data *data)
 		if (key == XK_r)
 		{
 			reset_line(data);
+		}
+		if (key == XK_i)
+		{
+			if (data->draw.isometric)
+				data->draw.isometric = 0;
+			else
+				data->draw.isometric = 1;
 		}
 	}
 	// mlx_clear_window(data->vars.mlx, data->vars.win);
