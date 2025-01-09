@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/08 16:31:43 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/09 03:25:41 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,12 @@ typedef struct s_draw
 	int		move_y;
 	int		move_z;
 	int		d_err;
+	double	rot_icx;
+	int		min_ix;
+	int		max_ix;
+	int		min_iy;
+	int		max_iy;
+double	rot_icy;
 }	t_draw;
 
 typedef struct s_map
@@ -120,6 +126,7 @@ typedef struct s_point
 	int	ix;
 	int	iy;
 	int	iz;
+	int	zs;
 	int	is_last;
 }	t_point;
 
