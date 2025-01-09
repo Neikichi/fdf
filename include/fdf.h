@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/09 03:25:41 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/09 20:27:27 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,9 +76,11 @@ typedef struct s_draw
 	int		max_z;
 	double	zoom;
 	int		scale;
-	int		z_scale;
+	double	z_scale;
 	int		shift_x;
 	int		shift_y;
+	int		offset_x;
+	int		offset_y;
 	int		isometric;
 	double	angle;
 	double	rot_x;

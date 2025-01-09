@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:09:14 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/08 16:11:57 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/09 20:36:23 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ int	input_key(int key, t_data *data)
 		if (key == XK_Down && data->key.ctrl)
 		{
 			data->draw.rot_x -= M_PI / 180.0 * 2.0;
+			// ft_printf("rot_x--\n");
 			// data->draw.rot_x = twopi(data->draw.rot_x);
 		}
 		if (key == XK_Left && data->key.ctrl)
@@ -119,6 +120,30 @@ int	input_key(int key, t_data *data)
 		if (key == XK_Down && data->key.shift)
 		{
 			data->draw.angle -= M_PI / 180.0 * 2.0;
+			// data->draw.rot_z = twopi(data->draw.rot_z);
+		}
+	}
+	else if (data->key.alt)
+	{
+		if (key == XK_Left && data->key.alt)
+		{
+			// data->draw.rot_z += M_PI / 180.0 * 2.0;
+			// data->draw.rot_z = twopi(data->draw.rot_z);
+		}
+		if (key == XK_Right && data->key.alt)
+		{
+			// data->draw.rot_z -= M_PI / 180.0 * 2.0;
+			// data->draw.rot_z = twopi(data->draw.rot_z);
+		}
+		if (key == XK_Up && data->key.alt)
+		{
+			data->draw.z_scale *= 1.1;
+			ft_printf("zscale++\n");
+			// data->draw.rot_z = twopi(data->draw.rot_z);
+		}
+		if (key == XK_Down && data->key.alt)
+		{
+			data->draw.z_scale /= 1.1;
 			// data->draw.rot_z = twopi(data->draw.rot_z);
 		}
 	}
