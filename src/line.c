@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:41:12 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/09 21:27:50 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/10 12:02:50 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	reset_line(t_data *data)
 		y++;
 	}
 	data->draw.scale = 20;
-	data->draw.z_scale = 2.0;
+	data->draw.z_scale = 1.0;
 	data->draw.isometric = 1;
 	data->draw.angle = 30 * M_PI / 180.0;
 	data->draw.shift_x = 0;
@@ -64,55 +64,43 @@ void	rotate_xyz(t_data *data, int y, int x)
 	data->draw.rot_tz = data->point[y][x].z;
 	data->draw.rot_tx -= data->draw.rot_cx;// + data->draw.shift_x;
 	data->draw.rot_ty -= data->draw.rot_cy;// + data->draw.shift_y;
-	// data->draw.rot_tz -= data->draw.rot_cz;
-	// printf("Before rotation: rot_tx=%.2f, rot_ty=%.2f, rot_tz=%.2f\n",
-	          // data->draw.rot_tx, data->draw.rot_ty, data->draw.rot_tz);
-
+	data->draw.rot_tz -= data->draw.rot_cz;
 	data->draw.rot_ry = data->draw.rot_ty * cos(data->draw.rot_x) - \
 		data->draw.rot_tz * sin(data->draw.rot_x);
 	data->draw.rot_rz = data->draw.rot_ty * sin(data->draw.rot_x) + \
 		data->draw.rot_tz * cos(data->draw.rot_x);
+	data->draw.rot_ty = data->draw.rot_ry;
+	data->draw.rot_tz = data->draw.rot_rz;
+	
 	data->draw.rot_rx = data->draw.rot_tx * cos(data->draw.rot_y) + \
-		data->draw.rot_rz * sin(data->draw.rot_y);
-	data->draw.rot_rz = -data->draw.rot_tx * sin(data->draw.rot_y) + \
-		data->draw.rot_rz * cos(data->draw.rot_y);
-	data->draw.rot_tx = data->draw.rot_rx * cos(data->draw.rot_z) - \
-		data->draw.rot_ry * sin(data->draw.rot_z);
-	data->draw.rot_ty = data->draw.rot_rx * sin(data->draw.rot_z) + \
-		data->draw.rot_ry * cos(data->draw.rot_z);
+		data->draw.rot_tz * sin(data->draw.rot_y);
+	data->draw.rot_tz = -data->draw.rot_tx * sin(data->draw.rot_y) + \
+		data->draw.rot_tz * cos(data->draw.rot_y);
+	data->draw.rot_tx = data->draw.rot_rx;
+	
+	data->draw.rot_rx = data->draw.rot_tx * cos(data->draw.rot_z) - \
+		data->draw.rot_ty * sin(data->draw.rot_z);
+	data->draw.rot_ty = data->draw.rot_tx * sin(data->draw.rot_z) + \
+		data->draw.rot_ty * cos(data->draw.rot_z);
+	data->draw.rot_tx = data->draw.rot_rx;
+
+
 	data->draw.rot_tx += (data->draw.rot_cx);// + data->draw.shift_x;
 	data->draw.rot_ty += (data->draw.rot_cy);// + data->draw.shift_y;
-	// data->draw.rot_tz += data->draw.rot_cz;
-	// printf("After rotation: rot_tx=%.2f, rot_ty=%.2f, rot_tz=%.2f\n",
-		  // data->draw.rot_tx, data->draw.rot_ty, data->draw.rot_tz);
+	data->draw.rot_tz += data->draw.rot_cz;
 	data->point[y][x].x = (int)round(data->draw.rot_tx);
 	data->point[y][x].y = (int)round(data->draw.rot_ty);
-	data->point[y][x].z = (int)round(data->draw.rot_tz / (data->draw.max_z - data->draw.min_z));
+	data->point[y][x].z = (int)round(data->draw.rot_tz);
 }
-
-// void	rotate_x(t_data *data)
-// {
-// 	int	temp_y;
-//
-// 	temp_y = data->point[a]
-// }
 
 void apply_rotation(t_data *data)
 {
     int	y;
 	int	x;
 
-	data->draw.rot_cx = (data->map.x * data->draw.scale * data->draw.zoom) / 2.0;
-	data->draw.rot_cy = (data->map.y * data->draw.scale * data->draw.zoom) / 2.0;
-	// data->draw.rot_cz = (data->draw.max_z + data->draw.min_z) / 2.0;
-	// if (data->draw.isometric)
-	// {
-	// 	data->draw.rot_cx = ((data->draw.min_ix + data->draw.max_ix) / 2.0);
-	// 	data->draw.rot_cy = ((data->draw.min_iy + data->draw.max_iy) / 2.0);
-	// }
-	// data->draw.rot_cx = ((data->map.x * data->draw.zoom) / 2.0);// * (data->draw.scale * data->draw.zoom);
-	// data->draw.rot_cy = ((data->map.y * data->draw.zoom) / 2.0);// * (data->draw.scale * data->draw.zoom);
-	// data->draw.rot_cz = ((data->map.x * data->map.y) / 2.0);// * (data->draw.scale * data->draw.zoom);
+	data->draw.rot_cx = ((data->map.x - 1) * data->draw.scale * data->draw.zoom) / 2.0;
+	data->draw.rot_cy = ((data->map.y - 1) * data->draw.scale * data->draw.zoom) / 2.0;
+	data->draw.rot_cz = (data->draw.max_z + data->draw.min_z) / 2.0;
 	
 	y = 0;
 	while (y < data->map.y)
@@ -138,45 +126,14 @@ void apply_isometric(t_data *data)
 {
     int y = 0;
     int x;
-    // double theta = M_PI / 6; // 45 degrees for isometric projection
 
     while (y < data->map.y)
     {
         x = 0;
         while (1)
         {
-            // Perform the isometric projection
-            // double cos_theta = cos(theta);
-            // double sin_theta = sin(theta);
-            //
-            // data->point[y][x].ix = data->point[y][x].x * cos_theta
-            //                        + data->point[y][x].y * sin_theta;
-            //
-            // data->point[y][x].iy = data->point[y][x].x * sin_theta
-            //                        - data->point[y][x].y * cos_theta
-            //                        + data->point[y][x].z;
-			// data->point[y][x].ix = (data->point[y][x].x * cos(data->draw.angle)) - (data->point[y][x].y * sin(data->draw.angle));
-			// data->point[y][x].iy = (data->point[y][x].z + data->point[y][x].x) * sin(data->draw.angle) + (data->point[y][x].y * cos(data->draw.angle));// * cos(data->draw.rot_x) * cos(data->draw.rot_y));
-			// data->point[y][x].iy -= HEIGHT / 5;
-			// if (data->point[y][x].z)
-			// {
-			// 	ft_printf("ix: [%d] iy: [%d] iz: [%d]\n", data->point[y][x].ix, data->point[y][x].iy, data->point[y][x].iz);
-			// 	ft_printf("x: [%d] y: [%d] z: [%d]\n", data->point[y][x].x, data->point[y][x].y, data->point[y][x].z);
-			// }
-			data->point[y][x].ix = (data->point[y][x].x * cos(data->draw.angle))\
-					+ (data->point[y][x].y * cos(data->draw.angle + ((M_PI * 2.0) / 3.0)))\
-					+ (data->point[y][x].z * cos(data->draw.angle - ((M_PI * 2.0) / 3.0)));
-
-			data->point[y][x].iy = (data->point[y][x].x * sin(data->draw.angle))\
-					+ (data->point[y][x].y * sin(data->draw.angle + ((M_PI * 2.0) / 3.0)))\
-					+ (data->point[y][x].z * sin(data->draw.angle - ((M_PI * 2.0) / 3.0)));
-
-		// printf("rot_tx: %.2f, rot_ty: %.2f, rot_tz: %.2f\n", data->draw.rot_tx, data->draw.rot_ty, data->draw.rot_tz);
-		// printf("ix: %.2d, iy: %.2d\n", data->point[y][x].ix, data->point[y][x].iy);
-			data->draw.min_ix = MIN(data->draw.min_ix, data->point[y][x].ix);
-			data->draw.max_iy = MAX(data->draw.max_ix, data->point[y][x].ix);
-			data->draw.min_iy = MIN(data->draw.min_iy, data->point[y][x].iy);
-			data->draw.max_iy = MAX(data->draw.max_iy, data->point[y][x].iy);
+			data->point[y][x].ix = (data->point[y][x].x - data->point[y][x].y) * cos(M_PI / 6);
+            data->point[y][x].iy = (data->point[y][x].x + data->point[y][x].y) * sin(M_PI / 6) - data->point[y][x].z;
             if (data->point[y][x].is_last)
                 break;
             x++;
@@ -189,6 +146,12 @@ void apply_shift(t_data *data)
 {
     int y = 0;
     int x;
+	int cell_width = WIDTH / data->map.x;
+	int cell_height = HEIGHT / data->map.y;
+	int cell = MIN(cell_width, cell_height);
+	// Calculate the offsets
+	data->draw.offset_x = (WIDTH / 2) - ((data->map.x * cell) / 2);
+	data->draw.offset_y = (HEIGHT / 2) - ((data->map.y * cell) / 2);
 
     while (y < data->map.y)
     {
@@ -197,14 +160,8 @@ void apply_shift(t_data *data)
         {
 			data->point[y][x].ix += data->draw.offset_x + data->draw.shift_x;
 			data->point[y][x].iy += data->draw.offset_y + data->draw.shift_y;
-			// data->point[y][x].x += (int)(data->point[y][x].ox * data->draw.scale * \
-			// 	data->draw.zoom) + data->draw.shift_x;
-			//          data->point[y][x].y += (int)(data->point[y][x].oy * data->draw.scale * \
-			// 	data->draw.zoom) + data->draw.shift_y;
-			//          data->point[y][x].z += (int)(data->point[y][x].oz * data->draw.scale * \
-			// 	data->draw.zoom);
-			// data->point[y][x].ix = data->point[y][x].x;
-			// data->point[y][x].iy = data->point[y][x].y;
+			data->color.min_z = MIN(data->point[y][x].iz, data->color.min_z);
+			data->color.max_z = MAX(data->point[y][x].iz, data->color.max_z);
 			if (data->point[y][x].is_last)
 				break ;
             x++;
@@ -224,20 +181,34 @@ void my_pixel_put(t_data *data, int x, int y, int color)
     }
 }
 
-void	apply_color(t_data *data, t_point a, t_point b)
+int get_color_band(int z)
 {
-	if (a.z != b.z)
-	{
-		data->draw.color = DRED;
-	}
-	else if (a.z || b.z)
-	{
-		data->draw.color = RED;
-	}
-	else
-	{
-		data->draw.color = BLUE;
-	}
+    if (z <= -10)
+        return 0x0000FF; // Deep Blue for water
+    else if (z <= 0)
+        return 0x00FFFF; // Light Blue for shallow water
+    else if (z <= 10)
+        return 0x00FF00; // Green for plains
+    else if (z <= 20)
+        return 0x964B00; // Brown for hills
+    else
+        return 0xFFFFFF; // White for mountains
+}
+
+void apply_color(t_data *data, t_point a, t_point b)
+{
+    if (a.oz != b.oz)
+    {
+        data->draw.color = DRED;
+    }
+    else if (a.oz || b.oz)
+    {
+        data->draw.color = RED;
+    }
+    else
+    {
+        data->draw.color = BLUE;
+    }
 }
 
 int	get_move(int a, int b)

@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/09 20:27:27 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/10 11:30:21 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,13 @@ typedef struct s_key
 	int	ctrl;
 	int	shift;
 }	t_key;
+
+typedef struct s_color
+{
+	int	max_z;
+	int	min_z;
+	int	current;
+}	t_color;
 
 typedef struct s_draw
 {
@@ -140,6 +147,7 @@ typedef struct s_data
 	t_map	map;
 	t_point	**point;
 	t_key	key;
+	t_color	color;
 }	t_data;
 
 void	init_data(t_data *data);

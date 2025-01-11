@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 22:27:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/09 21:39:42 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/10 11:54:18 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,11 @@ void	init_data(t_data *data)
 {
 	ft_memset(data, 0, sizeof(t_data));
 	data->draw.scale = 20;
-	data->draw.z_scale = 2.0;
+	data->draw.z_scale = 1.0;
 	data->draw.isometric = 1;
 	data->draw.angle = M_PI / 6; // 0.523599
-	data->draw.offset_x = WIDTH / 3;
-	data->draw.offset_y = HEIGHT / 3;
+	data->draw.offset_x = (WIDTH / 2);
+	data->draw.offset_y = (HEIGHT / 2);
 	// data->draw.shift_x = WIDTH / 3;
 	// data->draw.shift_y = HEIGHT / 3;
 	data->draw.zoom = 1.0;
