@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:41:12 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/10 12:02:50 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/11 20:43:00 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,27 @@
 #include <math.h>
 #include <stdio.h>
 #include <float.h>
-
+#include <limits.h>
 
 int	ft_abs(int i)
 {
 	if (i < 0)
 		return (-i);
 	return (i);
+}
+
+void	reset_minmax(t_data *data)
+{
+	// data->draw.min_x = INT_MAX;
+	// data->draw.max_x = INT_MIN;
+	// data->draw.min_y = INT_MAX;
+	// data->draw.max_y = INT_MIN;
+	// data->draw.min_z = INT_MAX;
+	// data->draw.max_z = INT_MIN;
+	data->draw.min_ix = INT_MAX;
+	data->draw.max_ix = INT_MIN;
+	data->draw.min_iy = INT_MAX;
+	data->draw.max_iy = INT_MIN;
 }
 
 void	reset_line(t_data *data)
@@ -132,10 +146,88 @@ void apply_isometric(t_data *data)
         x = 0;
         while (1)
         {
-			data->point[y][x].ix = (data->point[y][x].x - data->point[y][x].y) * cos(M_PI / 6);
-            data->point[y][x].iy = (data->point[y][x].x + data->point[y][x].y) * sin(M_PI / 6) - data->point[y][x].z;
+			data->point[y][x].ix = (data->point[y][x].x - data->point[y][x].y) * cos(data->draw.angle);
+            data->point[y][x].iy = (data->point[y][x].x + data->point[y][x].y) * sin(data->draw.angle) - data->point[y][x].z;
             if (data->point[y][x].is_last)
                 break;
+            x++;
+        }
+        y++;
+    }
+}
+
+void	get_imin_imax(t_data *data)
+{
+	int	y;
+	int	x;
+
+	y = 0;
+	while (y < data->map.y)
+	{
+		x = 0;
+		while (1)
+		{
+			data->draw.min_x = MIN(data->point[y][x].x, data->draw.min_x);
+			data->draw.max_x = MAX(data->point[y][x].x, data->draw.max_x);
+			data->draw.min_y = MIN(data->point[y][x].y, data->draw.min_y);
+			data->draw.max_y = MAX(data->point[y][x].y, data->draw.max_y);
+			data->draw.min_ix = MIN(data->point[y][x].ix, data->draw.min_ix);
+			data->draw.max_ix = MAX(data->point[y][x].ix, data->draw.max_ix);
+			data->draw.min_iy = MIN(data->point[y][x].iy, data->draw.min_iy);
+			data->draw.max_iy = MAX(data->point[y][x].iy, data->draw.max_iy);
+			if (data->point[y][x].is_last)
+				break ;
+			x++;
+		}
+		y++;
+	}
+}
+
+void apply_parallel(t_data *data)
+{
+    int	y;
+	int	x;
+
+	y = 0;
+	get_imin_imax(data);
+    while (y < data->map.y)
+    {
+        x = 0;
+        while (1)
+        {
+            if (data->draw.p_view == P_FRONT)
+            {
+                data->point[y][x].ix = data->point[y][x].x;
+                data->point[y][x].iy = data->point[y][x].z;
+            }
+            else if (data->draw.p_view == P_BACK)
+            {
+                data->point[y][x].ix = -data->point[y][x].x + data->draw.max_x;
+                data->point[y][x].iy = data->point[y][x].z;
+            }
+            else if (data->draw.p_view == P_LEFT)
+            {
+                data->point[y][x].ix = data->point[y][x].y;
+                data->point[y][x].iy = data->point[y][x].z;
+            }
+            else if (data->draw.p_view == P_RIGHT)
+            {
+                data->point[y][x].ix = -data->point[y][x].y + data->draw.max_y;
+                data->point[y][x].iy = data->point[y][x].z;
+            }
+            else if (data->draw.p_view == P_TOP)
+            {
+                data->point[y][x].ix = data->point[y][x].x;
+                data->point[y][x].iy = data->point[y][x].y;
+            }
+            else if (data->draw.p_view == P_BOTTOM)
+            {
+                data->point[y][x].ix = data->point[y][x].x;
+                data->point[y][x].iy = -data->point[y][x].y + data->draw.max_y;
+            }
+            if (data->point[y][x].is_last)
+                break;
+
             x++;
         }
         y++;
@@ -146,12 +238,12 @@ void apply_shift(t_data *data)
 {
     int y = 0;
     int x;
-	int cell_width = WIDTH / data->map.x;
-	int cell_height = HEIGHT / data->map.y;
-	int cell = MIN(cell_width, cell_height);
+	// int cell_width = WIDTH / data->map.x;
+	// int cell_height = HEIGHT / data->map.y;
+	// int cell = MIN(cell_width, cell_height);
 	// Calculate the offsets
-	data->draw.offset_x = (WIDTH / 2) - ((data->map.x * cell) / 2);
-	data->draw.offset_y = (HEIGHT / 2) - ((data->map.y * cell) / 2);
+	// data->draw.offset_x = (WIDTH / 2) - ((data->map.x * cell) / 2);
+	// data->draw.offset_y = (HEIGHT / 2) - ((data->map.y * cell) / 2);
 
     while (y < data->map.y)
     {
@@ -181,34 +273,39 @@ void my_pixel_put(t_data *data, int x, int y, int color)
     }
 }
 
-int get_color_band(int z)
-{
-    if (z <= -10)
-        return 0x0000FF; // Deep Blue for water
-    else if (z <= 0)
-        return 0x00FFFF; // Light Blue for shallow water
-    else if (z <= 10)
-        return 0x00FF00; // Green for plains
-    else if (z <= 20)
-        return 0x964B00; // Brown for hills
-    else
-        return 0xFFFFFF; // White for mountains
+unsigned int blend_color(unsigned int start_color, unsigned int end_color, double position) {
+    unsigned char r = ((start_color >> 24) & 0xFF) * (1 - position) +
+                      ((end_color >> 24) & 0xFF) * position;
+    unsigned char g = ((start_color >> 16) & 0xFF) * (1 - position) +
+                      ((end_color >> 16) & 0xFF) * position;
+    unsigned char b = ((start_color >> 8) & 0xFF) * (1 - position) +
+                      ((end_color >> 8) & 0xFF) * position;
+    unsigned char a = (start_color & 0xFF) * (1 - position) +
+                      (end_color & 0xFF) * position;
+
+    return (r << 24) | (g << 16) | (b << 8) | a;
 }
 
-void apply_color(t_data *data, t_point a, t_point b)
+void apply_color(t_data *data, t_point a, t_point b, unsigned int *start_color, unsigned int *end_color)
 {
-    if (a.oz != b.oz)
-    {
-        data->draw.color = DRED;
-    }
-    else if (a.oz || b.oz)
-    {
-        data->draw.color = RED;
-    }
-    else
-    {
-        data->draw.color = BLUE;
-    }
+    // if (a.oz != b.oz)
+    // {
+    //     data->draw.color = DRED;
+    // }
+    // else if (a.oz || b.oz)
+    // {
+    //     data->draw.color = RED;
+    // }
+    // else
+    // {
+    //     data->draw.color = BLUE;
+    // }
+	unsigned int low_color = 0x0000FF; // Blue (low elevation)
+    unsigned int high_color = 0xFF0000; // Red (high elevation)
+
+    // Determine start and end colors based on elevations
+    *start_color = blend_color(low_color, high_color, (double)a.oz / data->draw.max_z);
+    *end_color = blend_color(low_color, high_color, (double)b.oz / data->draw.max_z);
 }
 
 int	get_move(int a, int b)
@@ -221,16 +318,23 @@ int	get_move(int a, int b)
 void	draw_line(t_data *data, t_point a, t_point b)
 {
 	int	d_err2;
-
+    double progress;  // Progress ratio for gradient calculation
+    int total_steps = MAX(ABS(b.ix - a.ix), ABS(b.iy - a.iy)); // Total number of steps
+    int step = 0; // Current step along the line
+	unsigned int start_color, end_color;
+	
 	data->draw.dist_x = ABS(b.ix - a.ix);
 	data->draw.dist_y = ABS(b.iy - a.iy);
 	data->draw.move_x = get_move(a.ix, b.ix);
 	data->draw.move_y = get_move(a.iy, b.iy);
 	data->draw.d_err = data->draw.dist_x - data->draw.dist_y;
-	apply_color(data, a, b);
+	apply_color(data, a, b, &start_color, &end_color);
 	while (1)
 	{
-		my_pixel_put(data, a.ix, a.iy, data->draw.color);
+		// my_pixel_put(data, a.ix, a.iy, data->draw.color);
+        progress = total_steps ? (double)step / total_steps : 0; // Avoid division by zero
+        unsigned int gradient_color = blend_color(start_color, end_color, progress);
+        my_pixel_put(data, a.ix, a.iy, gradient_color); // Draw pixel with gradient color
 		if (a.ix == b.ix && a.iy == b.iy)
 			break ;
 		d_err2 = data->draw.d_err * 2;
@@ -244,6 +348,7 @@ void	draw_line(t_data *data, t_point a, t_point b)
 			data->draw.d_err += data->draw.dist_x;
 			a.iy += data->draw.move_y;
 		}
+		step++;
 	}
 }
 
@@ -253,14 +358,29 @@ void	apply_scale(t_data *data)
 	int	x;
 
 	y = 0;
+	int scale_factor_x;
+    int scale_factor_y;
+    int scale_factor;
+
+    // Calculate the scaling factors based on screen and map dimensions
+    scale_factor_x = WIDTH / (data->map.x);
+    scale_factor_y = HEIGHT / (data->map.y);
+
+    // Use the smaller factor to maintain proportionality
+    scale_factor = MIN(scale_factor_x, scale_factor_y);
+
 	while (y < data->map.y)
 	{
 		x = 0;
 		while (1)
 		{
-			data->point[y][x].x = data->point[y][x].ox * data->draw.scale * data->draw.zoom;
-			data->point[y][x].y = data->point[y][x].oy * data->draw.scale * data->draw.zoom;
-			data->point[y][x].z = data->point[y][x].oz * data->draw.scale * data->draw.zoom * data->draw.z_scale;
+			data->point[y][x].x = data->point[y][x].ox * scale_factor * data->draw.zoom;
+			data->point[y][x].y = data->point[y][x].oy * scale_factor * data->draw.zoom;
+			data->point[y][x].z = data->point[y][x].oz * scale_factor * data->draw.zoom * data->draw.z_scale;
+
+			            // Center the map
+            // data->point[y][x].x -= (data->map.x * scale_factor) / 2;
+            // data->point[y][x].y -= (data->map.y * scale_factor) / 2;
 			// data->point[y][x].x *= data->draw.zoom;
 			// data->point[y][x].y *= data->draw.zoom;
 			// data->point[y][x].z *= data->draw.zoom;
@@ -289,6 +409,8 @@ void	load_line(t_data *data)
 	apply_rotation(data);
 	if (data->draw.isometric)
 		apply_isometric(data);
+	if (data->draw.parallel)
+		apply_parallel(data);
 	apply_shift(data);
 	// apply_advanced_isometric(data);
 	y = 0;

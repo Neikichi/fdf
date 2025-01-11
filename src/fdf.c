@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 22:27:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/10 11:54:18 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/11 20:36:51 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,23 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <math.h>
+#include <limits.h>
 
 void	init_data(t_data *data)
 {
 	ft_memset(data, 0, sizeof(t_data));
-	data->draw.scale = 20;
+	data->draw.scale = 2.0;
 	data->draw.z_scale = 1.0;
 	data->draw.isometric = 1;
 	data->draw.angle = M_PI / 6; // 0.523599
-	data->draw.offset_x = (WIDTH / 2);
-	data->draw.offset_y = (HEIGHT / 2);
+	data->draw.offset_x = (WIDTH / 3);
+	data->draw.offset_y = (HEIGHT / 3);
 	// data->draw.shift_x = WIDTH / 3;
 	// data->draw.shift_y = HEIGHT / 3;
 	data->draw.zoom = 1.0;
+	data->draw.p_view = 1;
+	// data->draw.min_iz = INT_MAX;
+	// data->draw.max_iz = INT_MIN;
 	// data->draw.rot_x = M_PI / 4;
 	// data->draw.rot_y = M_PI / 2;
 	// data->draw.rot_z = 0.0;
@@ -213,7 +217,7 @@ int main(void)
 	t_data data;
 	char *av[] = {
 		av[0] = "fdf",
-		av[1] = "maps/test_maps/42.fdf"
+		av[1] = "maps/test_maps/mars.fdf"
 	};
 	// if (ac != 2)
 	// {
@@ -229,6 +233,7 @@ int main(void)
 	// mlx_key_hook(data.vars.win, input_key, &data);
 	mlx_hook(data.vars.win, KeyPress, KeyPressMask, key_press, &data);
 	mlx_hook(data.vars.win, KeyRelease, KeyReleaseMask, key_release, &data);
+	mlx_hook(data.vars.win, DestroyNotify, 0, close_win, &data);
 	mlx_loop(data.vars.mlx);
 
 

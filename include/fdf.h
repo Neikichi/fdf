@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/10 11:30:21 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/11 20:35:32 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,13 @@
 # define LOW_COLOUR		DBLUE
 # define ISO	0.8167
 # define MARGIN	100
+# define P_FRONT 1
+# define P_BACK 2
+# define P_LEFT 3
+# define P_RIGHT 4
+# define P_TOP 5
+# define P_BOTTOM 6
+
 
 # define MIN(a, b) ( ((a) < (b)) * (a) + ((a) >= (b)) * (b) )
 # define MAX(a, b) ( ((a) > (b)) * (a) + ((a) <= (b)) * (b) )
@@ -64,6 +71,8 @@ typedef struct s_key
 	int	alt;
 	int	ctrl;
 	int	shift;
+	int	parallel;
+	int	p_wait;
 }	t_key;
 
 typedef struct s_color
@@ -82,7 +91,7 @@ typedef struct s_draw
 	int		min_z;
 	int		max_z;
 	double	zoom;
-	int		scale;
+	double	scale;
 	double	z_scale;
 	int		shift_x;
 	int		shift_y;
@@ -110,12 +119,12 @@ typedef struct s_draw
 	int		move_y;
 	int		move_z;
 	int		d_err;
-	double	rot_icx;
 	int		min_ix;
 	int		max_ix;
 	int		min_iy;
 	int		max_iy;
-double	rot_icy;
+	int		parallel;
+	int		p_view;
 }	t_draw;
 
 typedef struct s_map
@@ -153,6 +162,7 @@ typedef struct s_data
 void	init_data(t_data *data);
 void	load_line(t_data *data);
 void	reset_line(t_data *data);
+int		close_win(t_data *data);
 
 // key
 int		input_key(int key, t_data *data);

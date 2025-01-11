@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:09:14 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/09 20:36:23 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/11 20:23:53 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,11 @@ int key_press(int key, t_data *data)
         data->key.shift = 1;
     if (key == XK_Alt_L || key == XK_Alt_R)
 		data->key.alt = 1;
-
+	if (key == XK_p || key == XK_P)
+	{
+		data->key.parallel = 1;
+		data->key.p_wait = 1;
+	}
 	input_key(key, data);
     return (0);
 }
@@ -39,7 +43,17 @@ int key_release(int key, t_data *data)
         data->key.shift = 0;
     if (key == XK_Alt_L || key == XK_Alt_R)
 		data->key.alt = 0;
-
+	if (key == XK_p || key == XK_P)
+	{
+		data->key.parallel = 0;
+		if (data->key.p_wait && data->draw.parallel)
+			data->draw.parallel = 0;
+		else if (data->key.p_wait && !data->draw.parallel)
+		{
+			data->draw.parallel = 1;
+			data->draw.p_view = P_FRONT;
+		}
+	}
 	// input_key(key, data);
     return (0);
 }
@@ -58,12 +72,10 @@ double	twopi(double angle)
 
 int	input_key(int key, t_data *data)
 {
-	ft_printf("Key Pressed: [%d]\n", key);
+	// ft_printf("Key Pressed: [%d]\n", key);
 	if (key == XK_Escape || key == XK_q)
 	{
-		mlx_destroy_window(data->vars.mlx, data->vars.win);
-		mlx_destroy_image(data->vars.mlx, data->img.img);
-		exit(0);
+		close_win(data);
 	}
 	if (data->key.ctrl)
 	{
@@ -138,13 +150,51 @@ int	input_key(int key, t_data *data)
 		if (key == XK_Up && data->key.alt)
 		{
 			data->draw.z_scale *= 1.1;
-			ft_printf("zscale++\n");
 			// data->draw.rot_z = twopi(data->draw.rot_z);
 		}
 		if (key == XK_Down && data->key.alt)
 		{
 			data->draw.z_scale /= 1.1;
 			// data->draw.rot_z = twopi(data->draw.rot_z);
+		}
+	}
+	else if (data->key.parallel && data->draw.parallel)
+	{
+		if (key == XK_1 && data->draw.parallel)
+		{
+			data->draw.p_view = P_FRONT;
+			data->key.p_wait = 0;
+			ft_printf("xk1\n");
+		}
+		if (key == XK_2 && data->draw.parallel)
+		{
+			data->draw.p_view = P_BACK;
+			data->key.p_wait = 0;
+			ft_printf("xk2\n");
+		}
+		if (key == XK_3 && data->draw.parallel)
+		{
+			data->draw.p_view = P_LEFT;
+			data->key.p_wait = 0;
+			ft_printf("xk3\n");
+		}
+		if (key == XK_4 && data->draw.parallel)
+		{
+			data->draw.p_view = P_RIGHT;
+			data->key.p_wait = 0;
+			ft_printf("xk4\n");
+		}
+		if (key == XK_5 && data->draw.parallel)
+		{
+			data->draw.p_view = P_TOP;
+			data->key.p_wait = 0;
+			ft_printf("xk5\n");
+		}
+		if (key == XK_6 && data->draw.parallel)
+		{
+			data->draw.p_view = P_BOTTOM;
+			data->key.p_wait = 0;
+			ft_printf("xk6\n");
 		}
 	}
 	else
@@ -156,6 +206,7 @@ int	input_key(int key, t_data *data)
 		if (key == XK_Down)
 		{
 			data->draw.shift_y += 20;
+			ft_printf("shift_y: [%d]\n", data->point[data->map.y - 1][data->map.x - 1].iy);
 		}
 		if (key == XK_Left)
 		{
@@ -165,17 +216,21 @@ int	input_key(int key, t_data *data)
 		{
 			data->draw.shift_x += 20;
 		}
-		if (key == XK_r)
+		if (key == XK_r || key == XK_R)
 		{
 			reset_line(data);
 		}
-		if (key == XK_i)
+		if (key == XK_i || key == XK_I)
 		{
 			if (data->draw.isometric)
 				data->draw.isometric = 0;
 			else
 				data->draw.isometric = 1;
 		}
+		// if (key == XK_p || key == XK_P)
+		// {
+		// }
+		
 	}
 	// mlx_clear_window(data->vars.mlx, data->vars.win);
 	// mlx_destroy_image(data->vars.mlx, data->img.img);
@@ -199,4 +254,11 @@ void	print_legend(t_data *data)
 	mlx_string_put(data->vars.mlx, data->vars.win, 10, 35, DGREEN, str);
 	str = "full screen mode";
 	mlx_string_put(data->vars.mlx, data->vars.win, 10, 50, DGREEN, str);
+}
+
+int	close_win(t_data *data)
+{
+	mlx_destroy_window(data->vars.mlx, data->vars.win);
+	mlx_destroy_image(data->vars.mlx, data->img.img);
+	exit(0);
 }
