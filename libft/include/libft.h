@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/09 22:56:28 by vlow              #+#    #+#             */
-/*   Updated: 2024/12/31 00:44:48 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/14 01:05:07 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,12 +86,24 @@ void	*ft_memset(void *s, int c, size_t n);
 
 // Number or digits function
 int		ft_atoi(const char *nptr);
+int		ft_atoi_base(const char *str, int str_base);
 int		ft_countdigits(long int n);
 int		ft_countdigits_u(unsigned long int n);
 int		ft_countdigits_hex(unsigned long int n);
 char	*ft_itoa(int n);
 char	*ft_itoa_u(unsigned long int n);
 char	*ft_itoa_hex(unsigned long int n);
+
+// Math
+int		ft_min(int a, int b);
+int		ft_max(int a, int b);
+float	ft_fmin(float a, float b);
+float	ft_fmax(float a, float b);
+double	ft_dmin(double a, double b);
+double	ft_dmax(double a, double b);
+int		ft_abs(int x);
+float	ft_fabs(float x);
+double	ft_dabs(double x);
 
 // System call I/O
 void	ft_putchar_fd(char c, int fd);

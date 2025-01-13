@@ -10,6 +10,7 @@ LIST_DIR = $(SRC_DIR)/list
 NUMBER_DIR = $(SRC_DIR)/number
 PRINTF_DIR = $(SRC_DIR)/printf
 IO_DIR = $(SRC_DIR)/io
+MATH_DIR = $(SRC_DIR)/math
 
 # SRC = $(wildcard $(CHAR_DIR)/*.c) \
 #       $(wildcard $(STRING_DIR)/*.c) \
@@ -59,6 +60,7 @@ SRC = \
 	$(MEMORY_DIR)/ft_memmove.c \
 	$(MEMORY_DIR)/ft_memset.c \
 	$(NUMBER_DIR)/ft_atoi.c \
+	$(NUMBER_DIR)/ft_atoi_base.c \
 	$(NUMBER_DIR)/ft_countdigits.c \
 	$(NUMBER_DIR)/ft_countdigits_hex.c \
 	$(NUMBER_DIR)/ft_countdigits_u.c \
@@ -88,7 +90,16 @@ SRC = \
 	$(STRING_DIR)/ft_strrchr.c \
 	$(STRING_DIR)/ft_strtrim.c \
 	$(STRING_DIR)/ft_struppercase.c \
-	$(STRING_DIR)/ft_substr.c
+	$(STRING_DIR)/ft_substr.c \
+	$(MATH_DIR)/ft_abs.c \
+	$(MATH_DIR)/ft_fabs.c \
+	$(MATH_DIR)/ft_dabs.c \
+	$(MATH_DIR)/ft_min.c \
+	$(MATH_DIR)/ft_max.c \
+	$(MATH_DIR)/ft_fmin.c \
+	$(MATH_DIR)/ft_fmax.c \
+	$(MATH_DIR)/ft_dmin.c \
+	$(MATH_DIR)/ft_dmax.c
 
 OBJ = $(SRC:%.c=%.o)
 
