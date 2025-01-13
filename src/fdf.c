@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 22:27:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/11 20:36:51 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/12 14:04:08 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ void	init_data(t_data *data)
 	data->draw.z_scale = 1.0;
 	data->draw.isometric = 1;
 	data->draw.angle = M_PI / 6; // 0.523599
-	data->draw.offset_x = (WIDTH / 3);
-	data->draw.offset_y = (HEIGHT / 3);
+	// data->draw.offset_x = (WIDTH);
+	// data->draw.offset_y = (HEIGHT);
 	// data->draw.shift_x = WIDTH / 3;
 	// data->draw.shift_y = HEIGHT / 3;
 	data->draw.zoom = 1.0;
@@ -108,6 +108,15 @@ void	load_min_max(t_data *data, t_point b)
 	data->draw.max_z = MAX(data->draw.max_z, b.oz);	
 }
 
+// int	load_color(t_data *data, char *str)
+// {
+// 	int i;
+//
+// 	i = 0;
+//
+//
+// }
+
 int	load_x(t_data *data, char *line, int y)
 {
 	char	**temp;
@@ -175,7 +184,7 @@ int	load_map(t_data *data)
 		// freeeeeeeeeeeeee
 		return (0);
 	}
-	while (i < data->map.x)
+	while (i < data->map.y)
 	{
 		data->point[i] = malloc(data->map.x * sizeof(t_point));
 		if (!data->point[i])
@@ -217,7 +226,7 @@ int main(void)
 	t_data data;
 	char *av[] = {
 		av[0] = "fdf",
-		av[1] = "maps/test_maps/mars.fdf"
+		av[1] = "maps/test_maps/42.fdf"
 	};
 	// if (ac != 2)
 	// {

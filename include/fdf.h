@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/11 20:35:32 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/12 12:36:38 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,7 +144,7 @@ typedef struct s_point
 	int	ix;
 	int	iy;
 	int	iz;
-	int	zs;
+	int	color;
 	int	is_last;
 }	t_point;
 

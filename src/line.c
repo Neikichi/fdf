@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:41:12 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/11 20:43:00 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/12 14:02:20 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "fdf.h"
 #include "mlx.h"
 #include <math.h>
+#include <signal.h>
 #include <stdio.h>
 #include <float.h>
 #include <limits.h>
@@ -59,7 +60,7 @@ void	reset_line(t_data *data)
 		}
 		y++;
 	}
-	data->draw.scale = 20;
+	// data->draw.scale = 20;
 	data->draw.z_scale = 1.0;
 	data->draw.isometric = 1;
 	data->draw.angle = 30 * M_PI / 180.0;
@@ -242,8 +243,24 @@ void apply_shift(t_data *data)
 	// int cell_height = HEIGHT / data->map.y;
 	// int cell = MIN(cell_width, cell_height);
 	// Calculate the offsets
-	// data->draw.offset_x = (WIDTH / 2) - ((data->map.x * cell) / 2);
-	// data->draw.offset_y = (HEIGHT / 2) - ((data->map.y * cell) / 2);
+	// if (data->draw.isometric)
+	// {
+	//         // Calculate effective isometric dimensions
+	//        float iso_width = (data->map.x + data->map.y) * 0.1 * data->draw.scale; // cos(30°)
+	//        float iso_height = (data->map.x + data->map.y) * 0.5 * data->draw.scale;  // sin(30°)
+	//
+	//        // Include depth (z) for height
+	//        iso_height += data->color.max_z * data->draw.z_scale;
+	//
+	//        // Center the isometric map
+	//        data->draw.offset_x = (WIDTH - iso_width) / 2;
+	//        data->draw.offset_y = (HEIGHT - iso_height) / 2;
+	// }
+	// else
+	// {
+	data->draw.offset_x = (WIDTH - (data->map.x * data->draw.scale)) / 2;
+	data->draw.offset_y = (HEIGHT - (data->map.y * data->draw.scale)) / 2;
+	// }
 
     while (y < data->map.y)
     {
@@ -358,25 +375,24 @@ void	apply_scale(t_data *data)
 	int	x;
 
 	y = 0;
-	int scale_factor_x;
-    int scale_factor_y;
-    int scale_factor;
+	float scale_factor_x;
+    float scale_factor_y;
 
     // Calculate the scaling factors based on screen and map dimensions
-    scale_factor_x = WIDTH / (data->map.x);
-    scale_factor_y = HEIGHT / (data->map.y);
+    scale_factor_x = (0.5 * (float)WIDTH / (data->map.x));// ((data->draw.max_z + data->draw.min_z) / 3);
+    scale_factor_y = (0.5 * (float)HEIGHT / (data->map.y));// ((data->draw.max_z + data->draw.min_z) / 3);
 
     // Use the smaller factor to maintain proportionality
-    scale_factor = MIN(scale_factor_x, scale_factor_y);
+    data->draw.scale = MIN(scale_factor_x, scale_factor_y);
 
 	while (y < data->map.y)
 	{
 		x = 0;
 		while (1)
 		{
-			data->point[y][x].x = data->point[y][x].ox * scale_factor * data->draw.zoom;
-			data->point[y][x].y = data->point[y][x].oy * scale_factor * data->draw.zoom;
-			data->point[y][x].z = data->point[y][x].oz * scale_factor * data->draw.zoom * data->draw.z_scale;
+			data->point[y][x].x = data->point[y][x].ox * data->draw.scale * data->draw.zoom;
+			data->point[y][x].y = data->point[y][x].oy * data->draw.scale * data->draw.zoom;
+			data->point[y][x].z = data->point[y][x].oz * data->draw.scale * data->draw.zoom * data->draw.z_scale;
 
 			            // Center the map
             // data->point[y][x].x -= (data->map.x * scale_factor) / 2;
