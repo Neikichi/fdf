@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 17:13:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/14 02:44:37 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/15 01:14:24 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@
 # define DARK_BLUE	0x000080
 # define GROUND_COLOUR	GREEN
 # define HIGH_COLOUR	RED
-# define LOW_COLOUR		DBLUE
+# define LOW_COLOUR		BLUE
 # define ISO	0.8167
 # define MARGIN	100
 # define P_FRONT 1
@@ -151,7 +151,7 @@ typedef struct s_point
 	int	ix;
 	int	iy;
 	int	iz;
-	int	color;
+	unsigned int	color;
 	int	is_last;
 }	t_point;
 
@@ -170,7 +170,7 @@ typedef struct s_data
 void	init_data(t_data *data);
 void	load_line(t_data *data);
 void	reset_line(t_data *data);
-int		close_win(t_data *data);
+int		close_exit(t_data *data);
 void	apply_rotation(t_data *data);
 void	apply_isometric(t_data *data);
 void	apply_parallel(t_data *data);
@@ -200,12 +200,16 @@ void	reload_win(t_data *data);
 // utils
 int		ft_word_count(const char *str, char sep);
 int		safe_atoi_check(const char *nptr);
-void	free_split(char **str);
+int		free_split(char **str);
+int		free_point(t_data *data);
+int		free_mlx(t_data *data);
 void	split_print(char **str);
 void	get_imin_imax(t_data *data);
 void	reset_imin_imax(t_data *data);
 void	print_point_values(t_data *data);
 void	print_debug_values(t_data *data);
+int		get_move(int a, int b);
+
 
 
 #endif

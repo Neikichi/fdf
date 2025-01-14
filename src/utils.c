@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 03:34:25 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/14 01:13:01 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/15 00:28:22 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,24 +15,12 @@
 #include <stdlib.h>
 #include <limits.h>
 
-void	reset_minmax(t_data *data)
-{
-	// data->draw.min_x = INT_MAX;
-	// data->draw.max_x = INT_MIN;
-	// data->draw.min_y = INT_MAX;
-	// data->draw.max_y = INT_MIN;
-	// data->draw.min_z = INT_MAX;
-	// data->draw.max_z = INT_MIN;
-	data->draw.min_ix = INT_MAX;
-	data->draw.max_ix = INT_MIN;
-	data->draw.min_iy = INT_MAX;
-	data->draw.max_iy = INT_MIN;
-}
+static void	reset_line_val(t_data *data);
 
 void	reset_line(t_data *data)
 {
-	int y;
-	int x;
+	int	y;
+	int	x;
 
 	y = 0;
 	while (y < data->map.y)
@@ -49,6 +37,11 @@ void	reset_line(t_data *data)
 		}
 		y++;
 	}
+	reset_line_val(data);
+}
+
+static void	reset_line_val(t_data *data)
+{
 	data->draw.z_scale = 1.0;
 	data->draw.isometric = 1;
 	data->draw.angle = 30 * M_PI / 180.0;
@@ -127,21 +120,12 @@ int	safe_atoi_check(const char *nptr)
 	return (1);
 }
 
-void	free_split(char **str)
+int	get_move(int a, int b)
 {
-	char	**temp;
-
-	if (!str)
-		return ;
-	temp = str;
-	while (*temp)
-	{
-		free(*temp);
-		temp++;
-	}
-	free(str);
+	if (a < b)
+		return (1);
+	return (-1);
 }
-
 
 void	split_print(char **str)
 {
@@ -164,28 +148,23 @@ void	split_print(char **str)
 
 void	print_point_values(t_data *data)
 {
-	int y = 0;
-	int x;
+	int	y;
+	int	x;
 
+	y = 0;
 	ft_printf("POINT VALUES:\n");
 	while (y < data->map.y)
 	{
 		x = 0;
 		while (1)
 		{
-			// Print the original and isometric coordinates
 			ft_printf("Point[%d][%d]: ", y, x);
-			ft_printf("x: %d, y: %d, z: %d | ", 
-					data->point[y][x].x, 
-					data->point[y][x].y, 
-					data->point[y][x].z);
-			ft_printf("ix: %d, iy: %d, iz: %d\n", 
-					data->point[y][x].ix, 
-					data->point[y][x].iy, 
-					data->point[y][x].iz);
-
+			ft_printf("x: %d, y: %d, z: %d | ", data->point[y][x].x, \
+							data->point[y][x].y, data->point[y][x].z);
+			ft_printf("ix: %d, iy: %d, iz: %d\n", data->point[y][x].ix, \
+							data->point[y][x].iy, data->point[y][x].iz);
 			if (data->point[y][x].is_last)
-				break;
+				break ;
 			x++;
 		}
 		y++;
@@ -202,4 +181,3 @@ void	print_debug_values(t_data *data)
 	ft_printf("Max iz: %d\n", data->draw.max_z);
 	ft_printf("Min iz: %d\n", data->draw.min_z);
 }
-

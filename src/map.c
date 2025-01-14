@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 01:26:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/14 01:34:50 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/15 01:33:15 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,14 +47,13 @@ static int	get_yx(t_data *data, char *av)
 		line = get_next_line(fd);
 		if (!line || !get_x(data, line))
 		{
+			if (line)
+				free(line);
 			break ;
-			// free(line);
-			// return (0);
 		}
 		y++;
 		free(line);
 	}
-	free(line);
 	data->map.y = y;
 	close(fd);
 	return (1);
@@ -62,8 +61,8 @@ static int	get_yx(t_data *data, char *av)
 
 static int	get_x(t_data *data, char *line)
 {
-	int tx;
-	
+	int	tx;
+
 	tx = 0;
 	if (!data->map.x)
 		data->map.x = ft_word_count(line, ' ');
@@ -78,33 +77,26 @@ static int	get_x(t_data *data, char *line)
 
 static int	load_map(t_data *data)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	data->point = malloc(data->map.y * sizeof(t_point *));
 	if (!data->point)
-	{
-		// freeeeeeeeeeeeee
-		return (0);
-	}
+		return (free_point(data) * 0);
 	while (i < data->map.y)
 	{
 		data->point[i] = malloc(data->map.x * sizeof(t_point));
 		if (!data->point[i])
-		{
-			// free all memory
-			return (0);
-		}
+			return (free_point(data) * 0);
 		i++;
 	}
-	// data->point[i] = NULL;
 	init_point(data);
 	return (1);
 }
 
 static void	init_point(t_data *data)
 {
-	int y;
+	int	y;
 
 	y = 0;
 	while (y < data->map.y)

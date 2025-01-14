@@ -61,6 +61,6 @@ debug: clean all
 	@echo "Enable debug mode"
 
 valgrind:
-	valgrind --leak-check=full --track-origins=yes ./fdf
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./fdf test_maps/pyramide.fdf
 
 .PHONY: all clean fclean re bonus debug valgrind

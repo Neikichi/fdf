@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 19:01:18 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/14 01:23:20 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/15 00:29:16 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ void	apply_color(t_data *data, t_point a, t_point b)
 
 	low_color = LOW_COLOUR;
 	high_color = HIGH_COLOUR;
+	if (!data->draw.max_z)
+		data->draw.max_z = 1;
 	if (a.color)
 		data->color.start = a.color;
 	else
@@ -49,13 +51,6 @@ void	apply_color(t_data *data, t_point a, t_point b)
 	else
 		data->color.end = blend_color(low_color, high_color, \
 								(double)b.oz / data->draw.max_z);
-}
-
-int	get_move(int a, int b)
-{
-	if (a < b)
-		return (1);
-	return (-1);
 }
 
 static void	line_set(t_data *data, t_point a, t_point b)
@@ -87,22 +82,25 @@ static void	line_loop(t_data *data, t_point *a)
 
 void	draw_line(t_data *data, t_point a, t_point b)
 {
-	int		step_inc;
+	int		step;
 	int		total_step;
 	double	cur_pos;
 
-	cur_pos = 0;
 	total_step = ft_max(ft_abs(b.ix - a.ix), ft_abs(b.iy - a.iy));
-	step_inc = 1.0 / total_step;
+	step = 0;
 	line_set(data, a, b);
 	while (1)
 	{
-		cur_pos = fmin(total_step + step_inc, 1.0);
+		if (total_step)
+			cur_pos = (double)step / total_step;
+		else
+			cur_pos = 0;
 		data->color.cur_color = blend_color(data->color.start, \
 								data->color.end, cur_pos);
 		my_pixel_put(data, a.ix, a.iy, data->color.cur_color);
 		if (a.ix == b.ix && a.iy == b.iy)
 			break ;
 		line_loop(data, &a);
+		step++;
 	}
 }

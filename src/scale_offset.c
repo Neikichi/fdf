@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 22:33:38 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/14 01:11:46 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/14 23:48:22 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	apply_scale(t_data *data)
 	float	padding;
 
 	padding = 0.7;
-	data->draw.scale = ft_min(((float)WIDTH * padding) / data->map.x, \
+	data->draw.scale = ft_fmin(((float)WIDTH * padding) / data->map.x, \
 				((float)HEIGHT * padding) / (data->map.y + data->draw.max_z));
 	y = 0;
 	while (y < data->map.y)

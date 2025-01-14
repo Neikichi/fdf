@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 01:32:42 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/14 01:38:10 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/15 00:22:57 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ int	load_point(t_data *data, char *av)
 			return (0);
 		free(line);
 	}
-	// free(line);
 	close(fd);
 	return (1);
 }
@@ -67,27 +66,29 @@ static int	load_x(t_data *data, char *line, int y)
 		i++;
 	}
 	data->point[y][--i].is_last = 1;
-	// free temp
+	free_split(temp);
 	return (1);
 }
 
 static int	load_color(char *str)
 {
 	char	**temp;
+	int		ret;
 
 	temp = ft_split(str, ',');
 	if (!temp)
 		return (0);
-	return (ft_atoi_base(temp[1], 16));
-
+	ret = ft_atoi_base(temp[1], 16);
+	free_split(temp);
+	return (ret);
 }
 
 static void	load_min_max(t_data *data, t_point b)
 {
-	data->draw.min_x = ft_min(data->draw.min_x, b.ox);	
-	data->draw.max_x = ft_max(data->draw.max_x, b.ox);	
-	data->draw.min_y = ft_min(data->draw.min_y, b.oy);	
-	data->draw.max_y = ft_max(data->draw.max_y, b.oy);	
-	data->draw.min_z = ft_min(data->draw.min_z, b.oz);	
-	data->draw.max_z = ft_max(data->draw.max_z, b.oz);	
+	data->draw.min_x = ft_min(data->draw.min_x, b.ox);
+	data->draw.max_x = ft_max(data->draw.max_x, b.ox);
+	data->draw.min_y = ft_min(data->draw.min_y, b.oy);
+	data->draw.max_y = ft_max(data->draw.max_y, b.oy);
+	data->draw.min_z = ft_min(data->draw.min_z, b.oz);
+	data->draw.max_z = ft_max(data->draw.max_z, b.oz);
 }
