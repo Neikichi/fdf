@@ -6,17 +6,15 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:09:14 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/15 01:14:35 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/16 15:03:16 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "fdf.h"
-#include "X11/X.h"
 #include "X11/keysym.h"
 #include "mlx.h"
 #include <stdlib.h>
-#include <stdio.h>
 
 int	key_press(int key, t_data *data)
 {
@@ -43,7 +41,6 @@ int	key_release(int key, t_data *data)
 
 int	input_key(int key, t_data *data)
 {
-	// ft_printf("Key Pressed: [%d]\n", key);
 	if (key == XK_Escape || key == XK_q)
 		close_exit(data);
 	if (data->key.ctrl)
@@ -58,30 +55,25 @@ int	input_key(int key, t_data *data)
 	return (0);
 }
 
-void	print_legend(t_data *data)
-{
-	char	*str;
-
-	str = "up, down, left, right: move diagram";
-	mlx_string_put(data->vars.mlx, data->vars.win, 10, 5, DGREEN, str);
-	str = "3d/2d mode or zoom";
-	mlx_string_put(data->vars.mlx, data->vars.win, 10, 20, DGREEN, str);
-	str = "z-scale or rotation";
-	mlx_string_put(data->vars.mlx, data->vars.win, 10, 35, DGREEN, str);
-	str = "full screen mode";
-	mlx_string_put(data->vars.mlx, data->vars.win, 10, 50, DGREEN, str);
-}
-
 void	reload_win(t_data *data)
 {
 	ft_bzero(data->img.addr, WIDTH * HEIGHT * (data->img.bpp / 8));
 	load_line(data);
 	mlx_put_image_to_window(data->vars.mlx, data->vars.win, \
 						data->img.img, 0, 0);
+	if (data->menu.flag)
+		print_menu(data);
+	else
+		print_smenu(data);
 }
 
 int	close_exit(t_data *data)
 {
+	if (data->map.name)
+	{
+		free(data->map.name);
+		data->map.name = NULL;
+	}
 	free_point(data);
 	free_mlx(data);
 	exit(0);

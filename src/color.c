@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/02 19:01:18 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/15 00:29:16 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/16 03:56:16 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,20 +16,20 @@
 unsigned int	blend_color(unsigned int start_color, unsigned int end_color, \
 						double position)
 {
+	unsigned char	a;
 	unsigned char	r;
 	unsigned char	g;
 	unsigned char	b;
-	unsigned char	a;
 
-	r = ((start_color >> 24) & 0xFF) * (1 - position) + \
+	a = ((start_color >> 24) & 0xFF) * (1 - position) + \
 		((end_color >> 24) & 0xFF) * position;
-	g = ((start_color >> 16) & 0xFF) * (1 - position) + \
+	r = ((start_color >> 16) & 0xFF) * (1 - position) + \
 		((end_color >> 16) & 0xFF) * position;
-	b = ((start_color >> 8) & 0xFF) * (1 - position) + \
+	g = ((start_color >> 8) & 0xFF) * (1 - position) + \
 		((end_color >> 8) & 0xFF) * position;
-	a = (start_color & 0xFF) * (1 - position) + \
+	b = (start_color & 0xFF) * (1 - position) + \
 		(end_color & 0xFF) * position;
-	return ((r << 24) | (g << 16) | (b << 8) | a);
+	return ((a << 24) | (r << 16) | (g << 8) | b);
 }
 
 void	apply_color(t_data *data, t_point a, t_point b)
@@ -37,8 +37,8 @@ void	apply_color(t_data *data, t_point a, t_point b)
 	unsigned int	low_color;
 	unsigned int	high_color;
 
-	low_color = LOW_COLOUR;
-	high_color = HIGH_COLOUR;
+	low_color = data->color.low;
+	high_color = data->color.high;
 	if (!data->draw.max_z)
 		data->draw.max_z = 1;
 	if (a.color)

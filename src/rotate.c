@@ -6,12 +6,13 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 22:07:05 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/13 22:16:10 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/16 05:09:11 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "fdf.h"
+#include <math.h>
 
 static void	rotate_x(t_data *data);
 static void	rotate_y(t_data *data);

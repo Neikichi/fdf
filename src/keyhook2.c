@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 01:51:55 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/14 02:39:19 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/16 05:07:43 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "fdf.h"
 #include <X11/X.h>
 #include <X11/keysym.h>
+#include <math.h>
 
 void	ctrl_key(t_data *data, int key)
 {

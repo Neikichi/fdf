@@ -63,4 +63,11 @@ debug: clean all
 valgrind:
 	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./fdf test_maps/pyramide.fdf
 
-.PHONY: all clean fclean re bonus debug valgrind
+fsanitize: CFLAGS += -fsanitize=address,leak -g3 -O1
+fsanitize: clean all
+	@echo "AddressSanitizer enabled for $(NAME)"
+
+fsan: fsanitize
+	./$(NAME) test_maps/julia.fdf
+
+.PHONY: all clean fclean re debug valgrind fsanitize fsan

@@ -6,18 +6,12 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 04:41:12 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/14 23:48:28 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/16 05:08:05 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "fdf.h"
-#include "mlx.h"
-#include <math.h>
-#include <signal.h>
-#include <stdio.h>
-#include <float.h>
-#include <limits.h>
 
 static void	line_projection(t_data *data);
 

@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 22:27:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/15 01:16:03 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/16 15:36:21 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 #include <math.h>
 #include <limits.h>
 
-void	init_data(t_data *data)
+void	init_data(t_data *data, char *av)
 {
 	ft_memset(data, 0, sizeof(t_data));
 	data->draw.scale = 2.0;
@@ -32,6 +32,12 @@ void	init_data(t_data *data)
 	data->draw.angle = M_PI / 6;
 	data->draw.zoom = 1.0;
 	data->draw.p_view = 1;
+	data->color.low = BLUE;
+	data->color.high = RED;
+	if (ft_strchr(av, '/'))
+		data->map.name = ft_strdup(ft_strrchr(av, '/') + 1);
+	else
+		data->map.name = ft_strdup(av);
 }
 
 void	init_mlx(t_data *data)
@@ -39,54 +45,47 @@ void	init_mlx(t_data *data)
 	data->vars.mlx = mlx_init();
 	if (!data->vars.mlx)
 	{
-		perror("Error! Failed to initialize MLX");
+		ft_printf("Error! Failed to initialize MLX\n");
 		close_exit(data);
-		exit(1);
 	}
 	data->vars.win = mlx_new_window(data->vars.mlx, WIDTH, HEIGHT, "Hello FDF");
 	if (!data->vars.win)
 	{
-		perror("Error! Failed to initialize WINDOW");
+		ft_printf("Error! Failed to initialize WIN\n");
 		close_exit(data);
-		exit(1);
 	}
 	data->img.img = mlx_new_image(data->vars.mlx, WIDTH, HEIGHT);
 	if (!data->img.img)
 	{
-		perror("Error! Failed to initialize IMG");
+		ft_printf("Error! Failed to initialize IMG\n");
 		close_exit(data);
-		exit(1);
 	}
 	data->img.addr = mlx_get_data_addr(data->img.img, &data->img.bpp, \
 									&data->img.line_len, &data->img.endian);
 	if (!data->img.addr)
 	{
-		perror("Error! Failed to initialize IMG Addr");
+		ft_printf("Error! Failed to initialize IMG Addr\n");
 		close_exit(data);
-		exit(1);
 	}
 }
 
-// int main(void)
 int	main(int ac, char **av)
 {
 	t_data	data;
-	// char *av[] = {
-	// 	av[0] = "fdf",
-	// 	av[1] = "maps/test_maps/pyra.fdf"
-	// };
+
 	if (ac != 2)
 	{
 		ft_printf("Error! Usage: \"./fdf <path>/42.fdf\"\n");
 		exit(1);
 	}
-	init_data(&data);
+	init_data(&data, av[1]);
 	if (!map_check(&data, av[1]))
 	{
-		perror("Error! Invalid Map");
-		exit(1);
+		ft_printf("Error! Invalid Map\n");
+		close_exit(&data);
 	}
 	init_mlx(&data);
+	mlx_put_image_to_window(data.vars.mlx, data.vars.win, data.img.img, 0, 0);
 	reload_win(&data);
 	mlx_hook(data.vars.win, KeyPress, KeyPressMask, key_press, &data);
 	mlx_hook(data.vars.win, KeyRelease, KeyReleaseMask, key_release, &data);
