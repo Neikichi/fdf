@@ -6,13 +6,13 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 22:17:23 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/16 05:07:20 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/18 02:31:57 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "fdf.h"
-#include "math.h"
+#include <math.h>
 
 void	apply_isometric(t_data *data)
 {

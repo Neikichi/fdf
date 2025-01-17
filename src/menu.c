@@ -6,13 +6,12 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 03:56:38 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/16 15:29:41 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/18 02:32:54 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "fdf.h"
-#include <fcntl.h>
 
 static void	menu_data(t_data *data);
 static void	menu_data_h(t_data *data);

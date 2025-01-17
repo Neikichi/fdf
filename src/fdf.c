@@ -6,14 +6,12 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 22:27:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/16 15:36:21 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/18 02:31:32 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "fdf.h"
-#include <signal.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include "X11/X.h"
 #include "X11/keysym.h"
@@ -80,10 +78,7 @@ int	main(int ac, char **av)
 	}
 	init_data(&data, av[1]);
 	if (!map_check(&data, av[1]))
-	{
-		ft_printf("Error! Invalid Map\n");
 		close_exit(&data);
-	}
 	init_mlx(&data);
 	mlx_put_image_to_window(data.vars.mlx, data.vars.win, data.img.img, 0, 0);
 	reload_win(&data);

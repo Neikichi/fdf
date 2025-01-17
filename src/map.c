@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 01:26:46 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/16 05:08:12 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/18 02:26:59 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,11 @@ static void	init_point(t_data *data);
 int	map_check(t_data *data, char *av)
 {
 	if (!get_yx(data, av))
-		return (ft_printf("Error! Fetching map x/y size\n") * 0);
+		return (ft_printf("Error! Invalid map!\n") * 0);
 	if (!load_map(data))
-		return (ft_printf("Error! Initializing map\n") * 0);
+		return (ft_printf("Error! Initializing map!\n") * 0);
 	if (!load_point(data, av))
-		return (ft_printf("Error! Initializing point\n") * 0);
+		return (ft_printf("Error! Initializing point!\n") * 0);
 	return (1);
 }
 
@@ -56,7 +56,7 @@ static int	get_yx(t_data *data, char *av)
 	}
 	data->map.y = y;
 	close(fd);
-	return (!line);
+	return (!line - data->map.err);
 }
 
 static int	get_x(t_data *data, char *line)
@@ -71,8 +71,7 @@ static int	get_x(t_data *data, char *line)
 		tx = ft_word_count(line, ' ');
 		if (tx != data->map.x)
 		{
-			ft_printf("Error! Map.X size does not match\n");
-			return (0);
+			data->map.err = 1;
 		}
 	}
 	return (1);

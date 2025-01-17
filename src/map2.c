@@ -6,7 +6,7 @@
 /*   By: vlow <vlow@student.42kl.edu.my>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 01:32:42 by vlow              #+#    #+#             */
-/*   Updated: 2025/01/15 17:26:28 by vlow             ###   ########.fr       */
+/*   Updated: 2025/01/18 02:18:11 by vlow             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	load_point(t_data *data, char *av)
 		free(line);
 	}
 	close(fd);
-	return (!line);
+	return (!line - data->map.err);
 }
 
 static int	load_x(t_data *data, char *line, int y)
@@ -58,7 +58,7 @@ static int	load_x(t_data *data, char *line, int y)
 		if (ft_strchr(temp[i], ','))
 			data->point[y][i].color = load_color(temp[i]);
 		if (!safe_atoi_check(temp[i]))
-			return (free_split(temp) * ft_printf("Error! Invalid z\n") * 0);
+			data->map.err = 1;
 		data->point[y][i].z = ft_atoi(temp[i]);
 		data->point[y][i].y = y;
 		data->point[y][i].x = i;

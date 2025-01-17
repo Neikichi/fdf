@@ -23,7 +23,7 @@ ARFLAGS = rcs
 
 all: $(NAME)
 
-$(NAME): $(OBJ) $(LIBFT)
+$(NAME): $(OBJ) $(LIBFT) $(LIB_MLX)
 	@echo "Creating $(NAME)..."
 	@$(CC) $(CFLAGS) $(IFLAGS) $(OBJ) $(LIBFT) $(LIB_MLX) $(1X_FLAGS) -o $(NAME) 
 	@echo "Created $(NAME)"
@@ -31,13 +31,10 @@ $(NAME): $(OBJ) $(LIBFT)
 $(LIBFT):
 	@make -C $(LIBFT_DIR) all
 
-# bonus: IFLAGS += -I$(BONUS_DIR)
-# bonus: $(BONUS_NAME)
+$(LIB_MLX):
+	@make -C $(MLX_DIR) all
 
-# $(BONUS_NAME): $(BOBJ) $(POBJ) $(LIBFT)
-# 	@echo "Creating bonus $(BONUS_NAME)..."
-# 	@$(CC) $(CFLAGS) $(IFLAGS) $(POBJ) $(BOBJ) $(LIBFT) -o $(BONUS_NAME) 
-# 	@echo "Created $(BONUS_NAME)"
+bonus: all
 
 %.o: %.c
 	@$(CC) $(CFLAGS) $(IFLAGS) -c $< -o $@
@@ -45,7 +42,8 @@ $(LIBFT):
 clean:
 	@echo "Removing objects files..."
 	@make -C $(LIBFT_DIR) clean
-	@rm -f $(OBJ) #$(BOBJ)
+	@make -C $(MLX_DIR) clean
+	@rm -f $(OBJ)
 	@echo "Objects files removed."
 
 fclean: clean
@@ -63,11 +61,11 @@ debug: clean all
 valgrind:
 	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./fdf test_maps/pyramide.fdf
 
-fsanitize: CFLAGS += -fsanitize=address,leak -g3 -O1
-fsanitize: clean all
-	@echo "AddressSanitizer enabled for $(NAME)"
+# fsanitize: CFLAGS += -fsanitize=address,leak -g3 -O1
+# fsanitize: clean all
+# 	@echo "AddressSanitizer enabled for $(NAME)"
+#
+# fsan: fsanitize
+# 	./$(NAME) test_maps/pyramide.fdf
 
-fsan: fsanitize
-	./$(NAME) test_maps/julia.fdf
-
-.PHONY: all clean fclean re debug valgrind fsanitize fsan
+.PHONY: all clean fclean re bonus debug valgrind #fsanitize fsan
