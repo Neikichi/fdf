@@ -9,7 +9,26 @@ MLX_DIR = minilibx-linux
 LIB_MLX = $(MLX_DIR)/libmlx_Linux.a
 1X_FLAGS = -lXext -lX11 -lm -lz
 
-SRC = $(wildcard $(SRC_DIR)/*.c)
+SRC = \
+	  $(SRC_DIR)/color.c \
+	  $(SRC_DIR)/fdf.c \
+	  $(SRC_DIR)/ft_word_count.c \
+	  $(SRC_DIR)/isometric.c \
+	  $(SRC_DIR)/keyhook.c \
+	  $(SRC_DIR)/keyhook2.c \
+	  $(SRC_DIR)/keyhook3.c \
+	  $(SRC_DIR)/line.c \
+	  $(SRC_DIR)/map.c \
+	  $(SRC_DIR)/map2.c \
+	  $(SRC_DIR)/menu.c \
+	  $(SRC_DIR)/menu2.c \
+	  $(SRC_DIR)/menu3.c \
+	  $(SRC_DIR)/parallel.c \
+	  $(SRC_DIR)/rotate.c \
+	  $(SRC_DIR)/scale_offset.c \
+	  $(SRC_DIR)/utils.c \
+	  $(SRC_DIR)/utils2.c \
+	  $(SRC_DIR)/utils3.c
 
 OBJ = $(SRC:$(SRC_DIR)/%.c=$(SRC_DIR)/%.o)
 
