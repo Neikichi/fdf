@@ -28,7 +28,7 @@ m2/fdf/
 ├── libft/               # Bundled libft
 ├── minilibx-linux/      # MiniLibX library (Linux)
 ├── test_maps/           # Sample .fdf heightmap files
-├── Makefile
+├── Makefile             # Build system (no cmake required)
 └── run.sh               # Quick-launch script
 ```
 
